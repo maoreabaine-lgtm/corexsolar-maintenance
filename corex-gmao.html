@@ -22,7 +22,7 @@
 [hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.45 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-header{background:var(--band);color:#fff;display:flex;flex-wrap:wrap;align-items:stretch;gap:0 28px;padding:0 max(3vw,16px);border-bottom:4px solid var(--or)}
+header{position:sticky;top:0;z-index:20;background:var(--band);color:#fff;display:flex;flex-wrap:wrap;align-items:stretch;gap:0 28px;padding:0 max(3vw,16px);border-bottom:4px solid var(--or)}
 .logo{font:700 22px/1 var(--cn);letter-spacing:.02em;display:flex;align-items:baseline;gap:12px;padding:15px 0 13px}
 .logo b{color:var(--or)}
 .logo .sub{font:500 14px var(--cn);color:#b9c7d8;letter-spacing:0}
@@ -31,6 +31,12 @@ nav a{display:inline-flex;align-items:center;min-height:50px;padding:0 16px;colo
 nav a[aria-current=page]{color:#fff;background:rgba(255,255,255,.1);box-shadow:inset 0 -4px 0 var(--or)}
 main{padding:18px max(3vw,16px) 96px;max-width:1180px;margin:0 auto}
 h2{font:600 24px/1.1 var(--cn);margin:4px 0 14px;color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100% - 24px));width:max-content;padding:11px 16px;border-radius:3px;font:600 15px/1.35 var(--cn);box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;cursor:pointer}
+.toast[hidden]{display:none!important}
+.toast.ok{background:#1d7a3c;color:#fff}.toast.err{background:#b3261e;color:#fff}.toast.info{background:#14385f;color:#fff}
+.toast .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;flex:none}
+@media(prefers-reduced-motion:no-preference){.toast .spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}}
+nav a .bd{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 5px;margin-left:6px;border-radius:10px;background:var(--or);color:#1b1d1f;font:700 12px var(--cn)}
 .note{padding:8px 12px;background:var(--soft);border-left:4px solid var(--or);margin:0 0 14px;font-size:14px}
 .note:empty{display:none}
 .ob{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px;margin:0 0 14px;border:1px solid var(--or);background:light-dark(#fff6ea,#231b10);font-size:14px}
@@ -120,13 +126,14 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
   <div class="logo"><span class="wm">C<b>O</b>REXSOLAR</span><span class="sub">GMAO · Fiches d'intervention</span></div>
   <nav>
     <a href="#fiche" id="n-fiche">Fiche</a>
-    <a href="#historique" id="n-historique">Historique</a>
+    <a href="#historique" id="n-historique">Historique<span class="bd" id="bdg" hidden></span></a>
     <a href="#heures" id="n-heures">Heures</a>
     <a href="#listes" id="n-listes">Listes</a>
   </nav>
 </header>
 <main>
-  <p class="note" id="status"></p>
+  <p class="note" id="status" hidden></p>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="ob" id="ob" hidden><span id="obTxt"></span><button type="button" id="obGo">Déposer maintenant</button></div>
 
   <section id="v-fiche">
@@ -181,14 +188,14 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
 
 <section id="v-historique" hidden>
     <h2>Historique</h2>
-    <p class="mute">Fiches de cet appareil, plus celles importées depuis le dossier partagé (fichiers .json).</p>
+    <p class="mute">Fiches de cet appareil, plus celles importées depuis le dossier partagé (fichiers _donnees.txt).</p>
     <div class="filters">
       <label>Site<select id="fSite"><option value="">Tous</option></select></label>
       <label>Mois<input type="month" id="fMois"></label>
       <label>Statut<select id="fStat"><option value="">Tous</option><option value="ok">Problème résolu</option><option value="diag">Diagnostic à poursuivre</option><option value="autre">Autre</option></select></label>
       <label>Recherche<input id="fTxt" placeholder="équipement, n° de série…"></label>
     </div>
-    <div class="row" style="padding:0 0 10px"><span class="mute" id="count"></span><label class="photo-in" style="margin-left:auto;min-height:44px">Importer des fiches<input type="file" id="imp" accept=".json,application/json" multiple hidden></label><button type="button" id="pdfList">PDF</button><button type="button" id="csv">CSV</button></div>
+    <div class="row" style="padding:0 0 10px"><span class="mute" id="count"></span><label class="photo-in" style="margin-left:auto;min-height:44px">Importer des fiches<input type="file" id="imp" accept=".txt,.json,text/plain,application/json" multiple hidden></label><button type="button" id="pdfList">PDF</button><button type="button" id="csv">CSV</button></div>
     <div class="list" id="list"></div>
   </section>
 
@@ -692,26 +699,38 @@ const drSet=a=>{try{localStorage.setItem(DRK,JSON.stringify(a));return true}catc
 let curDid=null;
 const allRows=()=>{const D=drGet().map(x=>({...x.d,id:'brouillon-'+x.did,_draft:x.did,_edit:x.editId}));return D.concat(fGet().slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))))};
 const toSend=()=>fGet().filter(x=>!x.envoye&&x.source!=='import');
-function showOb(){const n=toSend().length;$('ob').hidden=!n;$('obTxt').textContent=n?`${n} fiche${n>1?'s':''} pas encore déposée${n>1?'s':''} dans le dossier partagé.`:''}
+function showOb(){const n=toSend().length;const b=$('bdg');b.hidden=!n;b.textContent=n;$('ob').hidden=!n;$('obTxt').textContent=n?`${n} fiche${n>1?'s':''} pas encore déposée${n>1?'s':''} dans le dossier partagé.`:''}
 const numero=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return 'FI-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'-'+Math.random().toString(36).slice(2,5).toUpperCase()};
 const fname=r=>('Fiche_'+(r.date||'')+'_'+(r.site||'')+'_'+(r.id||'')).replace(/[^\w\-À-ÿ]+/g,'_');
 function dataFile(r){const o={...r};delete o.photos;delete o.envoye;delete o.source;o.nbPhotos=(r.photos||[]).length;
-  return new File([JSON.stringify({format:'csi-fiche-intervention',version:1,fiche:o},null,1)],fname(r)+'.json',{type:'application/json'})}
+  return new File([JSON.stringify({format:'csi-fiche-intervention',version:1,fiche:o},null,1)],fname(r)+'_donnees.txt',{type:'text/plain'})}
 function dl(file){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function markSent(ids){fSet(fGet().map(x=>ids.includes(x.id)?{...x,envoye:true}:x));showOb();if(!$('v-historique').hidden)renderList()}
 async function deposer(ids){
-  const F=fGet().filter(x=>ids.includes(x.id));if(!F.length)return;say('Préparation des fichiers…');
-  const files=[];for(const r of F){const pdf=await buildPdf(r);if(pdf)files.push(new File([pdf],fname(r)+'.pdf',{type:'application/pdf'}));files.push(dataFile(r))}
+  const F=fGet().filter(x=>ids.includes(x.id));if(!F.length)return;
+  say(F.length>1?'Préparation des '+F.length+' fiches…':'Préparation de la fiche…','wait');
+  const files=[];
+  for(const r of F){try{const pdf=await buildPdf(r);if(pdf)files.push(new File([pdf],fname(r)+'.pdf',{type:'application/pdf'}))}catch(e){}files.push(dataFile(r))}
   say('');
-  const can=navigator.canShare&&navigator.canShare({files});
-  const txt=`${F.length} fiche${F.length>1?'s':''} prête${F.length>1?'s':''} : ${files.length} fichiers (PDF + données). `+(can?'Choisis OneDrive (ou Teams) puis le dossier partagé « Fiches intervention ».':'Ils vont être téléchargés : dépose-les ensuite dans le dossier partagé « Fiches intervention » sur OneDrive ou Teams.');
-  ask(txt,[['Annuler'],[can?'Partager':'Télécharger',()=>{
-    if(can){navigator.share({files,title:'Fiches d\'intervention'}).then(()=>{markSent(ids);say('Fiches déposées.')}).catch(e=>{if(e&&e.name!=='AbortError')say('Partage impossible : '+e.message)})}
-    else{files.forEach(dl);ask('Une fois les fichiers déposés dans le dossier partagé, les marquer comme déposées ?',[['Plus tard'],['Oui, déposées',()=>markSent(ids),'main']])}
-  },'main']]);
+  const nPdf=files.filter(f=>f.type==='application/pdf').length;
+  let mode='dl';try{if(navigator.share&&navigator.canShare){if(navigator.canShare({files}))mode='all';else if(navigator.canShare({files:files.slice(0,1)}))mode='one'}}catch(e){}
+  const share=list=>navigator.share({files:list});
+  const fail=e=>{if(e&&e.name==='AbortError'){say('Dépôt annulé : la fiche reste à déposer.','info');return}
+    if(e&&e.name==='NotAllowedError'){ask('Le téléphone a bloqué le partage. Réessayer ?',[['Annuler'],['Réessayer',()=>share(cur).then(done).catch(fail),'main']]);return}
+    say('Partage impossible ('+(e&&e.message||'erreur')+'). Les fichiers vont être téléchargés.','err');files.forEach(dl);afterDl()};
+  const done=()=>{markSent(ids);say(F.length>1?F.length+' fiches déposées.':'Fiche déposée.','ok')};
+  const afterDl=()=>ask('Fichiers téléchargés. Une fois déposés dans le dossier « Fiches intervention » (appli OneDrive → + → Importer), les marquer comme déposés ?',[['Plus tard'],['Oui, déposés',()=>{markSent(ids);say('Marquées comme déposées.','ok')},'main']]);
+  let cur=files;
+  const intro=`${F.length} fiche${F.length>1?'s':''} prête${F.length>1?'s':''} (${nPdf} PDF + données).`;
+  if(mode==='all')return ask(intro+' Touche Partager, choisis OneDrive, puis le dossier « Fiches intervention ».',[['Annuler'],['Partager',()=>{cur=files;share(files).then(done).catch(fail)},'main']]);
+  if(mode==='one'){ // un fichier à la fois
+    let k=0;const next=()=>{if(k>=files.length)return done();const f=files[k];
+      ask(`${intro} Fichier ${k+1} sur ${files.length} : ${f.name}. Touche Partager, puis OneDrive → « Fiches intervention ».`,[['Annuler'],['Partager',()=>{cur=[f];share([f]).then(()=>{k++;next()}).catch(fail)},'main']])};
+    return next()}
+  ask(intro+' Ce navigateur ne sait pas partager : les fichiers vont être téléchargés.',[['Annuler'],['Télécharger',()=>{files.forEach(dl);afterDl()},'main']]);
 }
 $('obGo').onclick=()=>deposer(toSend().map(x=>x.id));
-$('imp').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let n=0,bad=0;const cur=fGet();
+$('imp').onchange=async e=>{const fs=[...e.target.files].filter(f=>!/\.pdf$/i.test(f.name));e.target.value='';let n=0,bad=0;const cur=fGet();
   for(const f of fs){try{const j=JSON.parse(await f.text());const r=j&&j.format==='csi-fiche-intervention'?j.fiche:null;if(!r||!r.id)throw 0;
     const i=cur.findIndex(x=>x.id===r.id);if(i>=0){if(cur[i].source!=='import'&&String(cur[i].majLe||'')>=String(r.majLe||''))continue;cur[i]={...r,source:cur[i].source==='import'?'import':cur[i].source,envoye:true,photos:cur[i].photos||[]}}else cur.push({...r,photos:[],source:'import',envoye:true});n++}catch(err){bad++}}
   fSet(cur);say(`${n} fiche${n>1?'s':''} importée${n>1?'s':''}`+(bad?` · ${bad} fichier${bad>1?'s':''} ignoré${bad>1?'s':''}`:'')+'.');renderList()};
@@ -771,13 +790,13 @@ $('f').onsubmit=async e=>{
   e.preventDefault();const d=readForm();
   const miss=[];if(!d.date)miss.push('la date');if(!d.site)miss.push('le site');if(!d.intervenants.length)miss.push('un intervenant');if(!d.conclusion)miss.push('la conclusion');
   if(d.conclusion==='autre'&&!d.suite)miss.push('la précision pour « Autre »');
-  if(miss.length)return ask('À compléter : '+miss.join(', ')+'.',[['OK']]);
+  if(miss.length){say('Fiche incomplète.','err');return ask('À compléter : '+miss.join(', ')+'.',[['OK']])}
   const now=new Date().toISOString(),cur=fGet(),old=editId?cur.find(x=>x.id===editId):null,id=old?old.id:numero();
   const rec={...d,id,creeLe:old?.creeLe||now,majLe:now,source:'local',envoye:false};
   if(!fSet(cur.filter(x=>x.id!==id).concat(rec)))return ask("Impossible d'enregistrer sur cet appareil (stockage plein ou indisponible).",[['OK']]);
   try{localStorage.removeItem('csi-fiche-brouillon')}catch(e){}
   editId=null;curDid=null;writeForm({});$('save').classList.add('saved');setTimeout(()=>$('save').classList.remove('saved'),600);
-  showOb();say('Fiche '+id+' enregistrée sur cet appareil.');
+  showOb();say('Fiche '+id+' enregistrée.','ok');
   ask('Fiche '+id+' enregistrée sur ce téléphone. La déposer maintenant dans le dossier partagé ?',[['Plus tard'],['Déposer',()=>deposer([id]),'main']]);
 };
 function hasContent(){const d=readForm();return !!(d.arrivee||d.depart||d.techniciens.length||d.photos.length||d.conclusion||d.equipements.length)}
@@ -787,7 +806,12 @@ function openFiche(r,eid,did){const load=()=>{if(did)drSet(drGet().filter(x=>x.d
   ask('Une fiche est déjà en cours sur cet appareil.',[['Annuler'],['Abandonner la fiche en cours',()=>ask('La fiche en cours sera perdue. Continuer ?',[['Annuler'],['Abandonner',load,'danger']]),'danger'],['Garder en brouillon',()=>{park();load();if(!r||!Object.keys(r).length)say('Fiche précédente gardée en brouillon (voir Historique).')},'main']])}
 $('reset').onclick=()=>openFiche({},null,null);
 
-function say(t){$('status').textContent=t}
+let toastT=null;
+function say(t,kind){const el=$('toast');clearTimeout(toastT);if(!t){el.hidden=true;return}
+  kind=kind||(/impossible|refus|erreur|indisponible|non |n'a pas/i.test(t)?'err':/enregistr|déposée|importée|prêt/i.test(t)?'ok':'info');
+  el.className='toast '+kind;el.innerHTML=(kind==='wait'?'<span class="spin"></span>':'')+'<span></span>';if(kind==='wait')el.className='toast info';el.lastChild.textContent=t;el.hidden=false;
+  if(kind!=='wait')toastT=setTimeout(()=>{el.hidden=true},kind==='err'?8000:4500)}
+$('toast').onclick=()=>{$('toast').hidden=true};
 function ask(text,btns){$('dlgBody').textContent=text;$('dlgBtns').innerHTML='';btns.forEach(([l,fn,cls])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(cls)b.className=cls;b.onclick=()=>{$('dlg').close();fn&&fn()};$('dlgBtns').appendChild(b)});$('dlg').showModal()}
 
 function filtered(){const s=$('fSite').value,m=$('fMois').value,st=$('fStat').value,t=$('fTxt').value.toLowerCase();
@@ -887,8 +911,9 @@ $('pdfCur').onclick=()=>pdfFiche(readForm());
 
 function route(){const v=(location.hash||'#fiche').slice(1),K=['fiche','historique','heures','listes'],ok=K.includes(v)?v:'fiche';
   K.forEach(k=>{$('v-'+k).hidden=k!==ok;if(k===ok)$('n-'+k).setAttribute('aria-current','page');else $('n-'+k).removeAttribute('aria-current')});
-  if(ok==='historique')renderList();if(ok==='heures')renderHeures()}
+  if(ok==='historique')renderList();if(ok==='heures')renderHeures();window.scrollTo(0,0)}
 addEventListener('hashchange',route);
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))window.scrollTo({top:0,behavior:'smooth'})}));
 
 let draft=null;try{draft=JSON.parse(localStorage.getItem('csi-fiche-brouillon')||'null')}catch(e){}
 renderLists();editId=draft?.editId||null;curDid=draft?.curDid||null;writeForm(draft?.d||{});route();showOb();

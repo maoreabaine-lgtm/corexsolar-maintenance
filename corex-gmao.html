@@ -151,7 +151,7 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
           <div class="cells">
             <label>Arrivée<input type="time" id="arr"></label>
             <label>Départ<input type="time" id="dep"></label>
-            <div class="cell dur">Temps sur site<b id="duree">0 h 00</b></div>
+            <div class="cell dur">Temps sur site<b id="duree">0 h 00</b><em id="durWarn" style="color:var(--ko);font-weight:600" hidden>Départ avant l'arrivée : vérifier les heures</em></div>
           </div>
         </div>
         <div class="blk"><h3>Intervenants</h3>
@@ -771,7 +771,7 @@ const thumbs={};
 function drawPhotos(){$('photos').innerHTML=photos.map((p,i)=>`<figure><img data-k="${esc(p.local||'')}" alt=""><figcaption>Photo ${i+1}</figcaption></figure>`).join('');
   document.querySelectorAll('#photos img[data-k]').forEach(async im=>{const k=im.dataset.k;if(!thumbs[k]){const b=await idb.get(k).catch(()=>null);if(b)thumbs[k]=URL.createObjectURL(b)}if(thumbs[k])im.src=thumbs[k]});$('photoCount').textContent=photos.length?photos.length+' jointe'+(photos.length>1?'s':''):''}
 function update(){
-  const d=readForm();$('duree').textContent=fmt(d.minutes);$('mDur').textContent=fmt(d.minutes);$('ficheTitle').textContent=editId?"Modification d'une fiche":"Fiche d'intervention";
+  const d=readForm();$('duree').textContent=fmt(d.minutes);$('durWarn').hidden=!(d.arrivee&&d.depart&&d.depart<d.arrivee);$('mDur').textContent=fmt(d.minutes);$('ficheTitle').textContent=editId?"Modification d'une fiche":"Fiche d'intervention";
   $('suiteBox').hidden=!(d.conclusion&&d.conclusion!=='ok');$('suiteLbl').textContent=d.conclusion==='autre'?'Préciser':'Suite à donner';$('suite').placeholder=d.conclusion==='autre'?'Préciser la situation':'Analyse à mener, matériel à commander, retour prévu…';
   $('save').textContent=editId?'Enregistrer les modifications':'Enregistrer';
   try{localStorage.setItem('csi-fiche-brouillon',JSON.stringify({editId,curDid,d}))}catch(e){}
@@ -791,6 +791,8 @@ $('f').onsubmit=async e=>{
   const miss=[];if(!d.date)miss.push('la date');if(!d.site)miss.push('le site');if(!d.intervenants.length)miss.push('un intervenant');if(!d.conclusion)miss.push('la conclusion');
   if(d.conclusion==='autre'&&!d.suite)miss.push('la précision pour « Autre »');
   if(miss.length){say('Fiche incomplète.','err');return ask('À compléter : '+miss.join(', ')+'.',[['OK']])}
+  if(d.arrivee&&d.depart&&d.depart<d.arrivee&&!window.__nuitOk){say('Heures à vérifier.','err');return ask(`Le départ (${d.depart}) est avant l'arrivée (${d.arrivee}) : cela fait ${fmt(d.minutes)} sur site. Intervention sur deux jours (de nuit) ?`,[['Corriger les heures',()=>{$('dep').focus()},'main'],['Oui, de nuit',()=>{window.__nuitOk=true;$('f').requestSubmit()}]])}
+  window.__nuitOk=false;
   const now=new Date().toISOString(),cur=fGet(),old=editId?cur.find(x=>x.id===editId):null,id=old?old.id:numero();
   const rec={...d,id,creeLe:old?.creeLe||now,majLe:now,source:'local',envoye:false};
   if(!fSet(cur.filter(x=>x.id!==id).concat(rec)))return ask("Impossible d'enregistrer sur cet appareil (stockage plein ou indisponible).",[['OK']]);
@@ -878,7 +880,7 @@ async function buildPdf(r){
   const n=Math.max((r.intervenants||[]).length,1),L={fontStyle:'bold',fillColor:[247,248,249],cellWidth:34};
   y=tbl(doc,y,null,[["Date",r.date||'',"Site",siteLbl(r)],["Arrivée",r.arrivee||'',"Départ",r.depart||''],["Type",r.type||'',"Temps sur site",fmt(r.minutes||0)],["Intervenants",{content:techTxt(r)||'—',colSpan:3}]],{columnStyles:{0:L,2:L}});
   const E=eqOf(r);y=sect(doc,y,'Équipements concernés');
-  y=tbl(doc,y,['N°','Équipement','Constat et travaux réalisés'],E.length?E.map((e,i)=>[i+1,eqName(e),e.constat||'—']):[[{content:'—',colSpan:3}]],{columnStyles:{0:{cellWidth:9},1:{cellWidth:48},2:{cellWidth:'auto'}}});
+  y=tbl(doc,y,['N°','Équipement','Constat et travaux réalisés'],E.length?E.map((e,i)=>[i+1,eqName(e),e.constat||'—']):[[{content:'Aucun équipement renseigné',colSpan:3}]],{columnStyles:{0:{cellWidth:9},1:{cellWidth:48},2:{cellWidth:'auto'}}});
   y=sect(doc,y,'Conclusion');
   doc.setFont('helvetica','bold');doc.setFontSize(10.5);{const g=cGroup(r.conclusion);g==='ok'?doc.setTextColor(29,122,60):g==='diag'?doc.setTextColor(184,101,28):doc.setTextColor(179,38,30)}doc.text(conclLabel(r.conclusion),17,y+3.5);doc.setTextColor(...GR);doc.setFont('helvetica','normal');y+=8;
   if(r.suite){doc.setFontSize(9.5);doc.setFont('helvetica','bold');doc.text(r.conclusion==='autre'?'Précision :':'Suite à donner :',17,y+1);doc.setFont('helvetica','normal');y=para(doc,y+2,r.suite)}

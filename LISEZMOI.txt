@@ -1,0 +1,53 @@
+COREX GMAO - FICHES D'INTERVENTION (VERSION AUTONOME)
+====================================================
+
+Contenu du dossier
+- corex-gmao.html       l'outil (fonctionne seul, sans Claude, PDF compris)
+- sw.js                 permet d'ouvrir l'outil hors réseau après une 1re ouverture
+- manifest.webmanifest  permet de l'ajouter à l'écran d'accueil comme une appli
+- icon.svg              icône
+- index.html            simple redirection, pour que le lien court fonctionne
+
+1. METTRE L'OUTIL EN LIGNE (gratuit, une seule fois)
+   GitHub Pages, sans carte bancaire :
+   a. Créer un compte sur github.com.
+   b. Nouveau dépôt (New repository), nom : corex-gmao, Public.
+   c. « Add file > Upload files » : déposer les 4 fichiers du dossier. Commit.
+   d. Settings > Pages > Source : « Deploy from a branch », branche main, dossier / (root). Save.
+   e. Après 1 à 2 minutes, l'adresse s'affiche : https://<compte>.github.io/corex-gmao/ (redirige vers corex-gmao.html)
+   Pour une mise à jour : redéposer corex-gmao.html et sw.js au même endroit (version v2 du cache).
+   Remarque : un dépôt public est lisible par tous, mais il ne contient que l'outil vide.
+   Les fiches, elles, restent sur les téléphones puis dans le dossier OneDrive.
+
+2. SUR CHAQUE TÉLÉPHONE (une seule fois)
+   Ouvrir l'adresse dans Chrome (Android) ou Safari (iPhone), avec du réseau.
+   Menu > « Ajouter à l'écran d'accueil ».
+   Ensuite l'outil s'ouvre depuis l'icône, même sans réseau.
+
+3. DOSSIER PARTAGÉ (une seule fois)
+   Créer dans OneDrive ou Teams Corexsolar un dossier « Fiches intervention »,
+   partagé avec les techniciens. Installer l'appli OneDrive sur leurs téléphones.
+
+4. UTILISATION
+   - Menu (trois traits en haut à gauche) : Nouvelle fiche, Fiche en cours, Historique, Heures, Listes.
+   - Donner un nom à la fiche (proposé automatiquement : site + date, à modifier si besoin).
+     Ce nom est le seul nom de la fiche : titre du PDF et nom des fichiers déposés.
+     Deux fiches ne peuvent pas porter le même nom sur un même téléphone.
+   - L'heure de départ doit être postérieure à l'heure d'arrivée, sinon l'enregistrement est refusé.
+   - Remplir la fiche, Enregistrer : la fiche est gardée sur le téléphone, puis l'Historique s'ouvre.
+   - « Déposer » : l'outil crée le PDF et un fichier .json (données),
+     puis Partager > OneDrive > dossier « Fiches intervention ».
+   - Sans réseau : enregistrer quand même ; le bandeau orange rappelle
+     les fiches à déposer dès que le réseau revient.
+
+5. SUIVI (chef de projet, sur PC)
+   Ouvrir l'outil > Historique > « Importer des fiches » : sélectionner les .json
+   du dossier OneDrive synchronisé. L'historique et l'onglet Heures se remplissent.
+   Réimporter les mêmes fichiers ne crée pas de doublon.
+
+Limites
+- Pas de synchronisation automatique : les fiches arrivent quand elles sont déposées.
+- Les fiches non déposées sont perdues si l'on vide les données du navigateur
+  ou si l'on change de téléphone.
+- Les listes (sites, équipe, groupes) modifiées dans l'onglet Listes restent sur
+  l'appareil ; pour tout le monde, modifier les listes par défaut dans corex-gmao.html.

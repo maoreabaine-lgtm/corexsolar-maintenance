@@ -700,7 +700,8 @@ let curDid=null;
 const allRows=()=>{const D=drGet().map(x=>({...x.d,id:'brouillon-'+x.did,_draft:x.did,_edit:x.editId}));return D.concat(fGet().slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))))};
 const toSend=()=>fGet().filter(x=>!x.envoye&&x.source!=='import');
 function showOb(){const n=toSend().length;const b=$('bdg');b.hidden=!n;b.textContent=n;$('ob').hidden=!n;$('obTxt').textContent=n?`${n} fiche${n>1?'s':''} pas encore déposée${n>1?'s':''} dans le dossier partagé.`:''}
-const numero=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return 'FI-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'-'+Math.random().toString(36).slice(2,5).toUpperCase()};
+const siteCode=s=>((s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'').toUpperCase().slice(0,10))||'SITE';
+const numero=site=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return 'FI-'+siteCode(site)+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+Math.random().toString(36).slice(2,4).toUpperCase()};
 const fname=r=>('Fiche_'+(r.date||'')+'_'+(r.site||'')+'_'+(r.id||'')).replace(/[^\w\-À-ÿ]+/g,'_');
 function dataFile(r){const o={...r};delete o.photos;delete o.envoye;delete o.source;o.nbPhotos=(r.photos||[]).length;
   return new File([JSON.stringify({format:'csi-fiche-intervention',version:1,fiche:o},null,1)],fname(r)+'_donnees.txt',{type:'text/plain'})}
@@ -793,7 +794,7 @@ $('f').onsubmit=async e=>{
   if(miss.length){say('Fiche incomplète.','err');return ask('À compléter : '+miss.join(', ')+'.',[['OK']])}
   if(d.arrivee&&d.depart&&d.depart<d.arrivee&&!window.__nuitOk){say('Heures à vérifier.','err');return ask(`Le départ (${d.depart}) est avant l'arrivée (${d.arrivee}) : cela fait ${fmt(d.minutes)} sur site. Intervention sur deux jours (de nuit) ?`,[['Corriger les heures',()=>{$('dep').focus()},'main'],['Oui, de nuit',()=>{window.__nuitOk=true;$('f').requestSubmit()}]])}
   window.__nuitOk=false;
-  const now=new Date().toISOString(),cur=fGet(),old=editId?cur.find(x=>x.id===editId):null,id=old?old.id:numero();
+  const now=new Date().toISOString(),cur=fGet(),old=editId?cur.find(x=>x.id===editId):null,id=old?old.id:numero(d.site);
   const rec={...d,id,creeLe:old?.creeLe||now,majLe:now,source:'local',envoye:false};
   if(!fSet(cur.filter(x=>x.id!==id).concat(rec)))return ask("Impossible d'enregistrer sur cet appareil (stockage plein ou indisponible).",[['OK']]);
   try{localStorage.removeItem('csi-fiche-brouillon')}catch(e){}

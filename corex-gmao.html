@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>COREX GMAO</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#14385f">
@@ -11,7 +11,7 @@
 /* Charte Corexsolar : bleu #14385F, orange #F69321, gris chaud #6A6559.
    Police système (aucun chargement externe : l'outil reste rapide et fonctionne hors réseau).
    Une action principale par écran, le gras est réservé aux titres de section. */
-:root{color-scheme:light dark;--page:light-dark(#f4f5f7,#0e1217);--card:light-dark(#ffffff,#171c23);--ink:light-dark(#1b1d1f,#e9ebee);--mute:light-dark(#6a6559,#a7a29a);--line:light-dark(#dde1e6,#2c333c);--soft:light-dark(#f2f3f5,#1e242c);--navy:light-dark(#14385f,#8fb2dc);--band:#14385f;--or:#f69321;--ok:light-dark(#1d7a3c,#5cc282);--ko:light-dark(#b3261e,#ff8a80);--warn:light-dark(#a4590c,#f69321);--r:12px;--sh:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.07);--sys:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+:root{color-scheme:light dark;--page:light-dark(#f4f5f7,#0e1217);--card:light-dark(#ffffff,#171c23);--ink:light-dark(#1b1d1f,#e9ebee);--mute:light-dark(#6a6559,#a7a29a);--line:light-dark(#dde1e6,#2c333c);--soft:light-dark(#f2f3f5,#1e242c);--navy:light-dark(#14385f,#8fb2dc);--band:#14385f;--or:#f69321;--ok:light-dark(#1d7a3c,#5cc282);--ko:light-dark(#b3261e,#ff8a80);--warn:light-dark(#a4590c,#f69321);--r:12px;--sh:0 1px 2px rgba(16,24,40,.04),0 2px 6px rgba(16,24,40,.06);--sys:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -20,7 +20,9 @@ body{background:var(--page);color:var(--ink);font:400 15px/1.5 var(--sys);overfl
 svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
 /* barre du haut */
-.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px;height:56px;padding:0 max(2vw,8px);background:var(--band);color:#fff;border-bottom:3px solid var(--or)}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;height:58px;padding:0 max(2vw,8px) 0 max(2vw,8px);padding-top:env(safe-area-inset-top);height:calc(58px + env(safe-area-inset-top));background:linear-gradient(180deg,#17406c,#14385f);color:#fff;box-shadow:0 1px 0 var(--or),0 2px 10px rgba(10,20,35,.18)}
+.top h1{padding-left:4px}
+.brand{display:inline-grid;place-items:center;width:44px;height:44px}.brand .mk{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--or);color:#14385f}.brand .mk svg{width:20px;height:20px;stroke-width:2.2}
 .top h1{margin:0;flex:1;font:500 17px/1.2 var(--sys);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wm{font:600 13px/1 var(--sys);letter-spacing:.06em;color:#fff;padding-right:6px}.wm b{color:var(--or);font-weight:600}
 .icon{display:inline-grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:10px;background:transparent;color:inherit}
@@ -29,7 +31,7 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 /* menu latéral */
 .scrim{position:fixed;inset:0;z-index:30;background:rgba(10,20,35,.5);opacity:0;pointer-events:none;transition:opacity .2s}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;bottom:0;left:0;z-index:31;width:min(300px,86vw);display:flex;flex-direction:column;background:var(--card);box-shadow:0 0 32px rgba(10,20,35,.3);transform:translateX(-104%);transition:transform .22s ease;visibility:hidden}
+.drawer{position:fixed;top:0;bottom:0;right:0;z-index:31;width:min(300px,86vw);display:flex;flex-direction:column;background:var(--card);box-shadow:0 0 32px rgba(10,20,35,.3);transform:translateX(104%);transition:transform .22s ease;visibility:hidden}
 .drawer.on{transform:none;visibility:visible}
 .dh{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 8px 0 18px;background:var(--band);color:#fff;border-bottom:3px solid var(--or)}
 .dh .sub{display:block;font:400 12px/1.2 var(--sys);color:#c9d4e2;margin-top:3px;padding:0}
@@ -37,15 +39,17 @@ svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:
 .dn .dl{margin:14px 10px 4px;font:500 12px var(--sys);color:var(--mute)}
 .dn a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font:400 15px var(--sys)}
 .dn a:hover{background:var(--soft)}
-.dn a[aria-current=page]{background:var(--soft);color:var(--navy);font-weight:500;box-shadow:inset 3px 0 0 var(--or)}
+.dn a[aria-current=page]{background:light-dark(#eef3f9,#1c2633);color:var(--navy);font-weight:500;box-shadow:inset 3px 0 0 var(--or)}
 .cnt{margin-left:auto;min-width:22px;padding:1px 7px;border-radius:99px;background:var(--or);color:#1b1d1f;font:500 12px/18px var(--sys);text-align:center}
 .dn .newb{margin:4px 0 6px;width:100%}
 .df{margin-top:auto;padding:14px 18px;border-top:1px solid var(--line);color:var(--mute);font-size:13px}
 
 /* page */
-main{padding:16px max(3vw,14px) 110px;max-width:1120px;margin:0 auto}
-.note{padding:10px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--or);border-radius:10px;margin:0 0 14px;font-size:14px}
-.note:empty{display:none}
+main{padding:16px max(3vw,14px) calc(116px + env(safe-area-inset-bottom));max-width:1120px;margin:0 auto}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100% - 24px));width:max-content;padding:12px 18px;border-radius:12px;font:500 15px/1.4 var(--sys);box-shadow:0 8px 28px rgba(0,0,0,.28);display:flex;align-items:center;gap:10px;cursor:pointer}
+.toast.ok{background:#1d7a3c;color:#fff}.toast.err{background:#b3261e;color:#fff}.toast.info{background:var(--band);color:#fff}
+.toast .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;flex:none}
+@media(prefers-reduced-motion:no-preference){.toast .spin{animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(1turn)}}}
 .ob{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 14px;margin:0 0 14px;border:1px solid var(--or);border-radius:10px;background:light-dark(#fff6ea,#231b10);font-size:14px}
 .ob button{min-height:40px;margin-left:auto}
 .back{display:inline-flex;align-items:center;gap:4px;min-height:40px;margin:0 0 6px -8px;padding:0 10px;border-radius:10px;color:var(--navy);text-decoration:none;font:500 14px var(--sys)}
@@ -53,7 +57,8 @@ main{padding:16px max(3vw,14px) 110px;max-width:1120px;margin:0 auto}
 .back svg{width:18px;height:18px}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:start}
 .blk{margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
-.blk>h3{margin:0;padding:13px 16px;font:600 14px var(--sys);color:var(--navy);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.blk>h3{margin:0;padding:14px 16px 13px 18px;font:600 14px var(--sys);color:var(--navy);border-bottom:1px solid var(--line);position:relative;background:light-dark(#fbfcfd,#1a2029);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.blk>h3::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 3px 3px 0;background:var(--or)}
 .blk>h3 small{font:400 13px var(--sys);color:var(--mute)}
 .cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding:16px}
 .cells>.full{grid-column:1/-1}
@@ -94,7 +99,7 @@ textarea{min-height:96px;resize:vertical;line-height:1.45}
 /* boutons */
 button,.btn{font:500 15px var(--sys);min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s}
 button:hover,.btn:hover{background:var(--soft)}
-button.main{background:var(--or);border-color:var(--or);color:#1b1d1f}
+button.main{background:var(--or);border-color:var(--or);color:#1b1d1f;box-shadow:0 1px 2px rgba(246,147,33,.35)}
 button.main:hover{background:#e5840e;border-color:#e5840e}
 button.danger{color:var(--ko);border-color:color-mix(in srgb,var(--ko) 45%,transparent)}
 button.ghost{border-color:transparent;background:transparent;color:var(--navy)}
@@ -145,21 +150,57 @@ dialog{border:0;border-radius:16px;padding:22px;width:min(440px,92vw);color:var(
 dialog::backdrop{background:rgba(10,20,35,.55)}
 #dlgBody{line-height:1.5}
 
+/* accueil */
+.homegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-bottom:14px}
+.card>h3{margin:0 0 12px;font:600 14px var(--sys);color:var(--navy);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card>h3 small{font:400 13px var(--sys);color:var(--mute)}
+.hero{margin-bottom:14px;padding:22px 20px;background:linear-gradient(135deg,#14385f 0%,#1d4a7a 100%);border:0;color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(246,147,33,.35),rgba(246,147,33,0) 70%)}
+.hero>*{position:relative;z-index:1}
+.hero h2{margin:0 0 4px;font:600 21px/1.25 var(--sys);color:#fff}
+.hero .mute{color:#c9d4e2}
+.hero p{margin:0 0 14px}
+.hrow{background:light-dark(#fafbfc,#1a2029);display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 12px;margin:0 0 8px;text-align:left;font:400 14px/1.4 var(--sys);border-radius:10px}
+.hrow:last-child{margin-bottom:0}
+.hrow b{display:block;font:500 15px/1.35 var(--sys);overflow-wrap:anywhere}
+.hrow span.mute{display:block}
+.hrow .go{flex:none;color:var(--navy);font:500 14px var(--sys)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;transition:transform .12s,box-shadow .12s;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);color:var(--ink);text-decoration:none;font:500 15px var(--sys)}
+.tile:hover{background:var(--card);box-shadow:0 4px 14px rgba(16,24,40,.1);transform:translateY(-1px)}
+.tile svg{color:var(--navy);width:20px;height:20px;padding:8px;box-sizing:content-box;border-radius:10px;background:light-dark(#eef3f9,#1c2633)}
+.tile .cnt{margin-left:auto}
+body[data-v=accueil] .ob,body[data-v=aide] .ob,body[data-v=heures] .ob,body[data-v=listes] .ob{display:none}
+/* aide */
+.help details{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:10px;overflow:hidden}
+.help summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;cursor:pointer;font:500 15px var(--sys);list-style:none}
+.help summary::-webkit-details-marker{display:none}
+.help summary::after{content:"";width:8px;height:8px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 0;flex:none;transition:transform .15s}
+.help details[open] summary::after{transform:rotate(-135deg);margin-top:4px}
+.help details>div{padding:0 16px 14px;color:var(--ink)}
+.help p{margin:0 0 8px}.help ul{margin:0 0 8px;padding-left:20px}.help li{margin:0 0 4px}
+.help .ver{margin-top:6px}
+body.typing aside{display:none}
 @media(max-width:860px){
   .grid{grid-template-columns:minmax(0,1fr)}
-  aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:15;grid-template-columns:auto 1fr;align-items:center;gap:12px;padding:10px max(3vw,14px);border-width:1px 0 0;border-radius:0;box-shadow:0 -2px 12px rgba(16,24,40,.08)}
+  aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:15;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px max(3vw,14px) max(10px,env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:0;box-shadow:0 -2px 12px rgba(16,24,40,.08)}
+  aside button{padding:0 14px}
+  .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
   aside .hide-m{display:none}
   #mDur{display:block!important;font:600 22px var(--sys)}
 }
-@media(max-width:600px){.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}.filters>label:last-child{grid-column:1/-1}.wm{display:none}.cells{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cells>.full{grid-column:1/-1}.trow{grid-template-columns:minmax(0,1fr) 104px 36px}}
+@media(max-width:380px){.cells{grid-template-columns:minmax(0,1fr)!important}.top h1{font-size:16px}.dur b{font-size:24px}#mDur{font-size:18px!important}aside button{font-size:14px;padding:0 10px}.trow{grid-template-columns:minmax(0,1fr) 92px 36px}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tile{padding:10px 12px}}
+@media(max-width:600px){.top .wm{display:none}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}.filters>label:last-child{grid-column:1/-1}.cells{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cells>.full{grid-column:1/-1}.trow{grid-template-columns:minmax(0,1fr) 104px 36px}}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
 </style>
 </head>
 <body>
 <header class="top">
-  <button type="button" class="icon" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <h1 id="viewTitle">Nouvelle fiche</h1>
+  <button type="button" class="icon" id="backBtn" aria-label="Retour" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <span class="brand" id="brand"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></span>
+  <h1 id="viewTitle">Accueil</h1>
   <span class="wm">C<b>O</b>REXSOLAR</span>
+  <button type="button" class="icon" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </header>
 <div class="scrim" id="scrim"></div>
 <nav class="drawer" id="drawer" aria-label="Navigation principale" inert>
@@ -167,24 +208,81 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
     <button type="button" class="icon" id="menuClose" aria-label="Fermer le menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="dn">
     <button type="button" class="main newb" id="navNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Nouvelle fiche</button>
+    <a href="#accueil" id="n-accueil"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Accueil</a>
     <span class="dl">Interventions</span>
     <a href="#fiche" id="n-fiche"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Fiche en cours</a>
-    <a href="#historique" id="n-historique"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Historique<span class="cnt" id="nCount" hidden></span></a>
+    <a href="#historique" id="n-historique"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Historique<span class="cnt" id="bdg" hidden></span></a>
     <span class="dl">Suivi</span>
     <a href="#heures" id="n-heures"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Heures</a>
     <span class="dl">Réglages</span>
     <a href="#listes" id="n-listes"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="8" cy="17" r="1.6" fill="currentColor"/></svg>Listes</a>
+    <a href="#aide" id="n-aide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Aide</a>
   </div>
   <div class="df">Les fiches sont gardées sur cet appareil, puis déposées dans le dossier partagé.</div>
 </nav>
 <main>
-  <p class="note" id="status" role="status"></p>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="ob" id="ob" hidden><span id="obTxt"></span><button type="button" id="obGo">Déposer maintenant</button></div>
+
+  <section id="v-accueil" hidden>
+    <div class="card hero">
+      <h2>Fiches d'intervention</h2>
+      <p class="mute">Maintenance photovoltaïque · Corexsolar International</p>
+      <div class="row"><button type="button" class="main" id="hNew">+ Nouvelle fiche</button></div>
+    </div>
+    <div class="homegrid">
+      <div class="card"><h3>Fiche en cours</h3><div id="hCurBody"></div></div>
+      <div class="card" id="hDepCard" hidden><h3>À déposer</h3><div id="hDepBody"></div></div>
+      <div class="card" id="hDrCard" hidden><h3>Brouillons <small id="hDrCount"></small></h3><div id="hDrList"></div></div>
+      <div class="card"><h3>Dernières fiches</h3><div id="hRecent"></div></div>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#historique"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Historique<span class="cnt" id="hCnt" hidden></span></a>
+      <a class="tile" href="#heures"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Heures</a>
+      <a class="tile" href="#listes"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h14"/><circle cx="9" cy="7" r="1.6" fill="currentColor"/><circle cx="15" cy="12" r="1.6" fill="currentColor"/><circle cx="8" cy="17" r="1.6" fill="currentColor"/></svg>Listes</a>
+      <a class="tile" href="#aide"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Aide</a>
+    </div>
+  </section>
+
+  <section id="v-aide" class="help" hidden>
+    <p class="mute" style="margin-top:0">Les réponses aux questions les plus courantes.</p>
+    <details open><summary>Commencer une fiche</summary><div>
+      <p>Touchez « Nouvelle fiche » sur l'accueil ou dans le menu. Renseignez le nom, la date, le site et le type d'intervention.</p>
+      <p>Vos saisies sont enregistrées en continu sur l'appareil. Si vous quittez la page, vous retrouvez la fiche dans « Fiche en cours ».</p></div></details>
+    <details><summary>Nom de la fiche</summary><div>
+      <p>Le nom est proposé automatiquement (site et date). Vous pouvez le modifier librement.</p>
+      <p>C'est le seul nom de la fiche : il sert de titre au PDF et de nom aux fichiers déposés. Deux fiches ne peuvent pas porter le même nom sur un même téléphone.</p></div></details>
+    <details><summary>Horaires et temps sur site</summary><div>
+      <p>Saisissez l'heure d'arrivée et l'heure de départ : le temps sur site se calcule seul. Chaque intervenant reprend ce temps par défaut, modifiable ligne par ligne.</p>
+      <p>Si le départ est avant l'arrivée, une alerte s'affiche. À l'enregistrement, l'outil demande si l'intervention s'est faite de nuit, sur deux jours.</p></div></details>
+    <details><summary>Équipements et constats</summary><div>
+      <p>Ajoutez un bloc par équipement : groupe, repère (par exemple OND 7 ou string 3.2), puis constat et travaux réalisés. Le bouton « Retirer » supprime un bloc.</p></div></details>
+    <details><summary>Photos</summary><div>
+      <p>Prenez ou ajoutez des photos. Elles sont réduites, gardées sur l'appareil et reprises dans le PDF. Elles ne sont envoyées sur aucun serveur.</p></div></details>
+    <details><summary>Conclusion</summary><div>
+      <p>Trois choix : problème résolu, diagnostic à poursuivre, autre. Pour les deux derniers, précisez la suite à donner.</p></div></details>
+    <details><summary>Enregistrer, brouillons et fiche en cours</summary><div>
+      <p>« Enregistrer » garde la fiche sur l'appareil et ouvre l'Historique.</p>
+      <p>Si vous touchez « Nouvelle fiche » alors qu'une fiche est en cours, vous pouvez la garder en brouillon ou l'abandonner. Les brouillons se retrouvent sur l'accueil et dans l'Historique.</p></div></details>
+    <details><summary>Déposer dans le dossier partagé</summary><div>
+      <p>« Déposer » prépare un PDF et un fichier de données (_donnees.txt). Sur téléphone, choisissez ensuite OneDrive puis le dossier « Fiches intervention ».</p>
+      <p>Sur ordinateur, les fichiers sont téléchargés : déposez-les à la main dans le dossier partagé.</p>
+      <p>Sans réseau, enregistrez quand même. Le compteur « À déposer » rappelle les fiches en attente.</p></div></details>
+    <details><summary>Historique, import et heures</summary><div>
+      <p>L'Historique permet de rechercher, d'exporter en PDF ou en CSV, et d'importer les fichiers _donnees.txt du dossier partagé. Réimporter les mêmes fichiers ne crée pas de doublon.</p>
+      <p>« Heures » donne le total par intervenant, par mois ou par année, avec un filtre par site.</p></div></details>
+    <details><summary>Listes de choix</summary><div>
+      <p>Les sites, les intervenants et les groupes d'équipement se modifient dans « Listes », une valeur par ligne. Ces listes sont gardées sur l'appareil.</p></div></details>
+    <details><summary>Installer l'outil et l'utiliser hors réseau</summary><div>
+      <p>Ouvrez l'adresse de l'outil dans Chrome (Android) ou Safari (iPhone), avec du réseau. Puis « Ajouter à l'écran d'accueil ». Ensuite l'outil s'ouvre depuis son icône, même sans réseau.</p></div></details>
+    <details><summary>À savoir</summary><div>
+      <p>Les fiches non déposées sont perdues si l'on vide les données du navigateur ou si l'on change de téléphone. Déposez-les régulièrement.</p>
+      <p class="mute ver">COREX GMAO · version 4</p></div></details>
+  </section>
 
   <section id="v-fiche">
     <form id="f" class="grid" novalidate>
       <div>
-        <a class="back" href="#historique"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Historique</a>
         <div class="blk"><h3>Intervention</h3>
           <div class="cells">
             <label class="full">Nom de la fiche<input id="nom" maxlength="80" autocomplete="off" placeholder="Ex. DJEMA 1 – 28-11-2026"><span class="hint">Ce nom sert de titre à la fiche et de nom aux fichiers déposés.</span></label>
@@ -199,7 +297,7 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
             <label>Départ<input type="time" id="dep"></label>
             <div class="cell dur">Temps sur site<b id="duree">0 h 00</b></div>
           </div>
-          <p class="err" id="timeErr" role="alert" hidden>L'heure de départ doit être postérieure à l'heure d'arrivée.</p>
+          <p class="err" id="durWarn" role="alert" hidden>Le départ est avant l'arrivée : vérifier les heures (intervention de nuit ?).</p>
         </div>
         <div class="blk"><h3>Intervenants</h3>
           <div class="cells">
@@ -226,15 +324,15 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
       <aside>
         <span id="mDur" hidden></span>
         <button class="main" type="submit" id="save">Enregistrer</button>
-        <button type="button" id="pdfCur" class="hide-m">Aperçu PDF</button>
-        <button type="button" id="reset" class="ghost hide-m">Nouvelle fiche</button>
+        <button type="button" id="pdfCur" class="hide-m">PDF</button>
+        <button type="button" id="reset" class="ghost">Nouvelle fiche</button>
         <p class="mute hide-m">Les fiches sont gardées sur cet appareil, puis déposées dans le dossier partagé.</p>
       </aside>
     </form>
   </section>
 
   <section id="v-historique" hidden>
-    <div class="bar"><button type="button" class="main" id="newFromList">+ Nouvelle fiche</button><span class="sp"></span><label class="photo-in">Importer des fiches<input type="file" id="imp" accept=".json,application/json" multiple hidden></label><button type="button" id="pdfList">PDF</button><button type="button" id="csv">CSV</button></div>
+    <div class="bar"><button type="button" class="main" id="newFromList">+ Nouvelle fiche</button><span class="sp"></span><label class="photo-in">Importer des fiches<input type="file" id="imp" accept=".txt,.json,text/plain,application/json" multiple hidden></label><button type="button" id="pdfList">PDF</button><button type="button" id="csv">CSV</button></div>
     <div class="filters">
       <label>Site<select id="fSite"><option value="">Tous</option></select></label>
       <label>Mois<input type="month" id="fMois"></label>
@@ -243,7 +341,7 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
     </div>
     <p class="mute" id="count" style="margin:0 0 10px"></p>
     <div class="list" id="list"></div>
-    <p class="mute" style="margin-top:14px">Fiches de cet appareil, plus celles importées depuis le dossier partagé (fichiers .json).</p>
+    <p class="mute" style="margin-top:14px">Fiches de cet appareil, plus celles importées depuis le dossier partagé (fichiers _donnees.txt).</p>
   </section>
 
   <section id="v-heures" hidden>
@@ -689,8 +787,7 @@ const cGroup=c=>c==='ok'?'ok':c==='diag'||c==='ko-ana'?'diag':c?'autre':'';
 let lists={...DEF}, editId=null, photos=[];
 try{const L=JSON.parse(localStorage.getItem('csi-listes')||'null');if(L&&L.sites&&L.sites.length)lists=L}catch(e){}
 
-function minutes(a,b){if(!a||!b)return 0;const[h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);const d=(h2*60+m2)-(h1*60+m1);return d>0?d:0}
-const timeBad=(a,b)=>!!(a&&b&&b<=a);
+function minutes(a,b){if(!a||!b)return 0;const[h1,m1]=a.split(':').map(Number),[h2,m2]=b.split(':').map(Number);let d=(h2*60+m2)-(h1*60+m1);if(d<0)d+=1440;return d}
 const fmt=m=>Math.floor(m/60)+' h '+String(m%60).padStart(2,'0');
 const hrs=m=>Math.round(m/6)/10;
 const conclLabel=c=>c==='autre'?'Autre':OLD[c]||(CONCL.find(k=>k[0]===c)||[,'—'])[1];
@@ -753,26 +850,39 @@ const drSet=a=>{try{localStorage.setItem(DRK,JSON.stringify(a));return true}catc
 let curDid=null;
 const allRows=()=>{const D=drGet().map(x=>({...x.d,id:'brouillon-'+x.did,_draft:x.did,_edit:x.editId}));return D.concat(fGet().slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))))};
 const toSend=()=>fGet().filter(x=>!x.envoye&&x.source!=='import');
-function showOb(){const n=toSend().length;$('nCount').textContent=n;$('nCount').hidden=!n;$('ob').hidden=!n;$('obTxt').textContent=n?`${n} fiche${n>1?'s':''} pas encore déposée${n>1?'s':''} dans le dossier partagé.`:''}
-const numero=()=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return 'FI-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+'-'+Math.random().toString(36).slice(2,5).toUpperCase()};
+function showOb(){const n=toSend().length;const b=$('bdg');b.hidden=!n;b.textContent=n;$('ob').hidden=!n;$('obTxt').textContent=n?`${n} fiche${n>1?'s':''} pas encore déposée${n>1?'s':''} dans le dossier partagé.`:''}
+const siteCode=s=>((s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'').toUpperCase().slice(0,10))||'SITE';
+const numero=site=>{const d=new Date(),p=x=>String(x).padStart(2,'0');return 'FI-'+siteCode(site)+'-'+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'-'+p(d.getHours())+p(d.getMinutes())+Math.random().toString(36).slice(2,4).toUpperCase()};
 const fname=r=>safe(nomOf(r));
 function dataFile(r){const o={...r};delete o.photos;delete o.envoye;delete o.source;o.nbPhotos=(r.photos||[]).length;
-  return new File([JSON.stringify({format:'csi-fiche-intervention',version:1,fiche:o},null,1)],fname(r)+'.json',{type:'application/json'})}
+  return new File([JSON.stringify({format:'csi-fiche-intervention',version:1,fiche:o},null,1)],fname(r)+'_donnees.txt',{type:'text/plain'})}
 function dl(file){const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function markSent(ids){fSet(fGet().map(x=>ids.includes(x.id)?{...x,envoye:true}:x));showOb();if(!$('v-historique').hidden)renderList()}
 async function deposer(ids){
-  const F=fGet().filter(x=>ids.includes(x.id));if(!F.length)return;say('Préparation des fichiers…');
-  const files=[];for(const r of F){const pdf=await buildPdf(r);if(pdf)files.push(new File([pdf],fname(r)+'.pdf',{type:'application/pdf'}));files.push(dataFile(r))}
+  const F=fGet().filter(x=>ids.includes(x.id));if(!F.length)return;
+  say(F.length>1?'Préparation des '+F.length+' fiches…':'Préparation de la fiche…','wait');
+  const files=[];
+  for(const r of F){try{const pdf=await buildPdf(r);if(pdf)files.push(new File([pdf],fname(r)+'.pdf',{type:'application/pdf'}))}catch(e){}files.push(dataFile(r))}
   say('');
-  const can=navigator.canShare&&navigator.canShare({files});
-  const txt=`${F.length} fiche${F.length>1?'s':''} prête${F.length>1?'s':''} : ${files.length} fichiers (PDF + données). `+(can?'Choisis OneDrive (ou Teams) puis le dossier partagé « Fiches intervention ».':'Ils vont être téléchargés : dépose-les ensuite dans le dossier partagé « Fiches intervention » sur OneDrive ou Teams.');
-  ask(txt,[['Annuler'],[can?'Partager':'Télécharger',()=>{
-    if(can){navigator.share({files,title:'Fiches d\'intervention'}).then(()=>{markSent(ids);say('Fiches déposées.')}).catch(e=>{if(e&&e.name!=='AbortError')say('Partage impossible : '+e.message)})}
-    else{files.forEach(dl);ask('Une fois les fichiers déposés dans le dossier partagé, les marquer comme déposées ?',[['Plus tard'],['Oui, déposées',()=>markSent(ids),'main']])}
-  },'main']]);
+  const nPdf=files.filter(f=>f.type==='application/pdf').length;
+  let mode='dl';try{if(navigator.share&&navigator.canShare){if(navigator.canShare({files}))mode='all';else if(navigator.canShare({files:files.slice(0,1)}))mode='one'}}catch(e){}
+  const share=list=>navigator.share({files:list});
+  const fail=e=>{if(e&&e.name==='AbortError'){say('Dépôt annulé : la fiche reste à déposer.','info');return}
+    if(e&&e.name==='NotAllowedError'){ask('Le téléphone a bloqué le partage. Réessayer ?',[['Annuler'],['Réessayer',()=>share(cur).then(done).catch(fail),'main']]);return}
+    say('Partage impossible ('+(e&&e.message||'erreur')+'). Les fichiers vont être téléchargés.','err');files.forEach(dl);afterDl()};
+  const done=()=>{markSent(ids);say(F.length>1?F.length+' fiches déposées.':'Fiche déposée.','ok')};
+  const afterDl=()=>ask('Fichiers téléchargés. Une fois déposés dans le dossier « Fiches intervention » (appli OneDrive → + → Importer), les marquer comme déposés ?',[['Plus tard'],['Oui, déposés',()=>{markSent(ids);say('Marquées comme déposées.','ok')},'main']]);
+  let cur=files;
+  const intro=`${F.length} fiche${F.length>1?'s':''} prête${F.length>1?'s':''} (${nPdf} PDF + données).`;
+  if(mode==='all')return ask(intro+' Touche Partager, choisis OneDrive, puis le dossier « Fiches intervention ».',[['Annuler'],['Partager',()=>{cur=files;share(files).then(done).catch(fail)},'main']]);
+  if(mode==='one'){ // un fichier à la fois
+    let k=0;const next=()=>{if(k>=files.length)return done();const f=files[k];
+      ask(`${intro} Fichier ${k+1} sur ${files.length} : ${f.name}. Touche Partager, puis OneDrive → « Fiches intervention ».`,[['Annuler'],['Partager',()=>{cur=[f];share([f]).then(()=>{k++;next()}).catch(fail)},'main']])};
+    return next()}
+  ask(intro+' Ce navigateur ne sait pas partager : les fichiers vont être téléchargés.',[['Annuler'],['Télécharger',()=>{files.forEach(dl);afterDl()},'main']]);
 }
 $('obGo').onclick=()=>deposer(toSend().map(x=>x.id));
-$('imp').onchange=async e=>{const fs=[...e.target.files];e.target.value='';let n=0,bad=0;const cur=fGet();
+$('imp').onchange=async e=>{const fs=[...e.target.files].filter(f=>!/\.pdf$/i.test(f.name));e.target.value='';let n=0,bad=0;const cur=fGet();
   for(const f of fs){try{const j=JSON.parse(await f.text());const r=j&&j.format==='csi-fiche-intervention'?j.fiche:null;if(!r||!r.id)throw 0;
     const i=cur.findIndex(x=>x.id===r.id);if(i>=0){if(cur[i].source!=='import'&&String(cur[i].majLe||'')>=String(r.majLe||''))continue;cur[i]={...r,source:cur[i].source==='import'?'import':cur[i].source,envoye:true,photos:cur[i].photos||[]}}else cur.push({...r,photos:[],source:'import',envoye:true});n++}catch(err){bad++}}
   fSet(cur);say(`${n} fiche${n>1?'s':''} importée${n>1?'s':''}`+(bad?` · ${bad} fichier${bad>1?'s':''} ignoré${bad>1?'s':''}`:'')+'.');renderList()};
@@ -814,7 +924,7 @@ const thumbs={};
 function drawPhotos(){$('photos').innerHTML=photos.map((p,i)=>`<figure><img data-k="${esc(p.local||'')}" alt=""><figcaption>Photo ${i+1}</figcaption></figure>`).join('');
   document.querySelectorAll('#photos img[data-k]').forEach(async im=>{const k=im.dataset.k;if(!thumbs[k]){const b=await idb.get(k).catch(()=>null);if(b)thumbs[k]=URL.createObjectURL(b)}if(thumbs[k])im.src=thumbs[k]});$('photoCount').textContent=photos.length?photos.length+' jointe'+(photos.length>1?'s':''):''}
 function update(){
-  const d=readForm();const bad=timeBad(d.arrivee,d.depart);$('duree').textContent=bad?'—':fmt(d.minutes);$('mDur').textContent=bad?'—':fmt(d.minutes);$('timeErr').hidden=!bad;$('dep').setAttribute('aria-invalid',bad?'true':'false');setTitle();
+  const d=readForm();$('duree').textContent=fmt(d.minutes);$('durWarn').hidden=!(d.arrivee&&d.depart&&d.depart<d.arrivee);$('mDur').textContent=fmt(d.minutes);setTitle();
   $('suiteBox').hidden=!(d.conclusion&&d.conclusion!=='ok');$('suiteLbl').textContent=d.conclusion==='autre'?'Préciser':'Suite à donner';$('suite').placeholder=d.conclusion==='autre'?'Préciser la situation':'Analyse à mener, matériel à commander, retour prévu…';
   $('save').textContent=editId?'Enregistrer les modifications':'Enregistrer';
   try{localStorage.setItem('csi-fiche-brouillon',JSON.stringify({editId,curDid,d}))}catch(e){}
@@ -836,15 +946,16 @@ $('f').onsubmit=async e=>{
   e.preventDefault();const d=readForm();
   const miss=[];if(!d.nom)miss.push('le nom de la fiche');if(!d.date)miss.push('la date');if(!d.site)miss.push('le site');if(!d.intervenants.length)miss.push('un intervenant');if(!d.conclusion)miss.push('la conclusion');
   if(d.conclusion==='autre'&&!d.suite)miss.push('la précision pour « Autre »');
-  if(miss.length)return ask('À compléter : '+miss.join(', ')+'.',[['OK']]);
-  if(timeBad(d.arrivee,d.depart))return ask("L'heure de départ doit être postérieure à l'heure d'arrivée.",[['OK',()=>$('dep').focus()]]);
-  if(fGet().some(x=>x.id!==editId&&nomOf(x).toLowerCase()===d.nom.toLowerCase()))return ask('Une autre fiche porte déjà ce nom. Modifiez-le pour la distinguer.',[['OK',()=>$('nom').focus()]]);
-  const now=new Date().toISOString(),cur=fGet(),old=editId?cur.find(x=>x.id===editId):null,id=old?old.id:numero();
+  if(miss.length){say('Fiche incomplète.','err');return ask('À compléter : '+miss.join(', ')+'.',[['OK']])}
+  if(fGet().some(x=>x.id!==editId&&nomOf(x).toLowerCase()===d.nom.toLowerCase())){say('Nom déjà utilisé.','err');return ask('Une autre fiche porte déjà ce nom. Modifiez-le pour la distinguer.',[['OK',()=>$('nom').focus()]])}
+  if(d.arrivee&&d.depart&&d.depart<d.arrivee&&!window.__nuitOk){say('Heures à vérifier.','err');return ask(`Le départ (${d.depart}) est avant l'arrivée (${d.arrivee}) : cela fait ${fmt(d.minutes)} sur site. Intervention sur deux jours (de nuit) ?`,[['Corriger les heures',()=>{$('dep').focus()},'main'],['Oui, de nuit',()=>{window.__nuitOk=true;$('f').requestSubmit()}]])}
+  window.__nuitOk=false;
+  const now=new Date().toISOString(),cur=fGet(),old=editId?cur.find(x=>x.id===editId):null,id=old?old.id:numero(d.site);
   const rec={...d,id,creeLe:old?.creeLe||now,majLe:now,source:'local',envoye:false};
   if(!fSet(cur.filter(x=>x.id!==id).concat(rec)))return ask("Impossible d'enregistrer sur cet appareil (stockage plein ou indisponible).",[['OK']]);
   try{localStorage.removeItem('csi-fiche-brouillon')}catch(e){}
   editId=null;curDid=null;writeForm({});location.hash='historique';
-  showOb();say('');
+  showOb();say('Fiche enregistrée.','ok');
   ask('« '+rec.nom+' » est enregistrée sur cet appareil. La déposer maintenant dans le dossier partagé ?',[['Plus tard'],['Déposer',()=>deposer([id]),'main']]);
 };
 function hasContent(){const d=readForm();return !!(d.arrivee||d.depart||d.techniciens.length||d.photos.length||d.conclusion||d.equipements.length)}
@@ -854,7 +965,12 @@ function openFiche(r,eid,did){const load=()=>{if(did)drSet(drGet().filter(x=>x.d
   ask('Une fiche est déjà en cours sur cet appareil.',[['Annuler'],['Abandonner la fiche en cours',()=>ask('La fiche en cours sera perdue. Continuer ?',[['Annuler'],['Abandonner',load,'danger']]),'danger'],['Garder en brouillon',()=>{park();load();if(!r||!Object.keys(r).length)say('Fiche précédente gardée en brouillon (voir Historique).')},'main']])}
 $('reset').onclick=()=>openFiche({},null,null);
 
-let sayT;function say(t){$('status').textContent=t;clearTimeout(sayT);if(t)sayT=setTimeout(()=>{$('status').textContent=''},7000)}
+let toastT=null;
+function say(t,kind){const el=$('toast');clearTimeout(toastT);if(!t){el.hidden=true;return}
+  kind=kind||(/impossible|refus|erreur|indisponible|non |n'a pas/i.test(t)?'err':/enregistr|déposée|importée|prêt/i.test(t)?'ok':'info');
+  el.className='toast '+kind;el.innerHTML=(kind==='wait'?'<span class="spin"></span>':'')+'<span></span>';if(kind==='wait')el.className='toast info';el.lastChild.textContent=t;el.hidden=false;
+  if(kind!=='wait')toastT=setTimeout(()=>{el.hidden=true},kind==='err'?8000:4500)}
+$('toast').onclick=()=>{$('toast').hidden=true};
 function ask(text,btns){$('dlgBody').textContent=text;$('dlgBtns').innerHTML='';btns.forEach(([l,fn,cls])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(cls)b.className=cls;b.onclick=()=>{$('dlg').close();fn&&fn()};$('dlgBtns').appendChild(b)});$('dlg').showModal()}
 
 function filtered(){const s=$('fSite').value,m=$('fMois').value,st=$('fStat').value,t=$('fTxt').value.toLowerCase();
@@ -923,7 +1039,7 @@ async function buildPdf(r){
   const n=Math.max((r.intervenants||[]).length,1),L={fontStyle:'bold',fillColor:[247,248,249],cellWidth:34};
   y=tbl(doc,y,null,[["Date",dFr(r.date),"Site",siteLbl(r)],["Arrivée",r.arrivee||'',"Départ",r.depart||''],["Type",r.type||'',"Temps sur site",fmt(r.minutes||0)],["Intervenants",{content:techTxt(r)||'—',colSpan:3}]],{columnStyles:{0:L,2:L}});
   const E=eqOf(r);y=sect(doc,y,'Équipements concernés');
-  y=tbl(doc,y,['N°','Équipement','Constat et travaux réalisés'],E.length?E.map((e,i)=>[i+1,eqName(e),e.constat||'—']):[[{content:'—',colSpan:3}]],{columnStyles:{0:{cellWidth:9},1:{cellWidth:48},2:{cellWidth:'auto'}}});
+  y=tbl(doc,y,['N°','Équipement','Constat et travaux réalisés'],E.length?E.map((e,i)=>[i+1,eqName(e),e.constat||'—']):[[{content:'Aucun équipement renseigné',colSpan:3}]],{columnStyles:{0:{cellWidth:9},1:{cellWidth:48},2:{cellWidth:'auto'}}});
   y=sect(doc,y,'Conclusion');
   doc.setFont('helvetica','bold');doc.setFontSize(10.5);{const g=cGroup(r.conclusion);g==='ok'?doc.setTextColor(29,122,60):g==='diag'?doc.setTextColor(184,101,28):doc.setTextColor(179,38,30)}doc.text(conclLabel(r.conclusion),17,y+3.5);doc.setTextColor(...GR);doc.setFont('helvetica','normal');y+=8;
   if(r.suite){doc.setFontSize(9.5);doc.setFont('helvetica','bold');doc.text(r.conclusion==='autre'?'Précision :':'Suite à donner :',17,y+1);doc.setFont('helvetica','normal');y=para(doc,y+2,r.suite)}
@@ -954,21 +1070,48 @@ async function pdfList(){
 $('pdfList').onclick=pdfList;
 $('pdfCur').onclick=()=>pdfFiche(readForm());
 
-const K=['fiche','historique','heures','listes'],TITLES={historique:'Historique',heures:'Heures par intervenant',listes:'Listes de choix'};
-function curView(){const v=(location.hash||'#fiche').slice(1);return K.includes(v)?v:'fiche'}
+const K=['accueil','fiche','historique','heures','listes','aide'],TITLES={accueil:'Accueil',historique:'Historique',heures:'Heures par intervenant',listes:'Listes de choix',aide:'Aide'},LBL={accueil:'Accueil',historique:'Historique',heures:'Heures',listes:'Listes',aide:'Aide'};
+let curV=null,backTo='accueil';
+function curView(){const v=(location.hash||'#accueil').slice(1);return K.includes(v)?v:'accueil'}
 function setTitle(){const v=curView();$('viewTitle').textContent=v==='fiche'?(editId?'Modifier la fiche':'Nouvelle fiche'):TITLES[v]}
 function openDrawer(){$('drawer').inert=false;$('drawer').classList.add('on');$('scrim').classList.add('on');$('menuBtn').setAttribute('aria-expanded','true');($('drawer').querySelector('a[aria-current]')||$('navNew')).focus()}
 function closeDrawer(back){$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').inert=true;$('menuBtn').setAttribute('aria-expanded','false');if(back)$('menuBtn').focus()}
+$('backBtn').onclick=()=>{location.hash=curView()==='fiche'?backTo:'accueil'};
 $('menuBtn').onclick=openDrawer;$('menuClose').onclick=()=>closeDrawer(true);$('scrim').onclick=()=>closeDrawer(true);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))closeDrawer(true)});
 document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>closeDrawer()));
 $('navNew').onclick=()=>{closeDrawer();openFiche({},null,null)};
+$('hNew').onclick=()=>openFiche({},null,null);
 $('newFromList').onclick=()=>openFiche({},null,null);
+{const TXT='textarea,input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=submit])';
+  const vh=()=>window.visualViewport?visualViewport.height:innerHeight;let base=vh(),lastW=innerWidth;
+  const upd=()=>{const h=vh();if(Math.abs(innerWidth-lastW)>50){base=h;lastW=innerWidth}else if(h>base)base=h;
+    const a=document.activeElement;document.body.classList.toggle('typing',!!(h<base*.75&&a&&a.matches&&a.matches(TXT)&&!a.closest('aside')))};
+  addEventListener('resize',upd);if(window.visualViewport)visualViewport.addEventListener('resize',upd);
+  document.addEventListener('focusin',()=>setTimeout(upd,250));document.addEventListener('focusout',()=>setTimeout(upd,150))}
+function renderHome(){
+  const has=hasContent(),d=readForm();
+  $('hCurBody').innerHTML=has?`<b style="font:500 16px/1.35 var(--sys);overflow-wrap:anywhere;display:block">${esc(d.nom||nomOf(d))}</b><div class="mute">${esc(siteLbl(d))} · ${esc(dFr(d.date))}${editId?' · en modification':''}</div><div class="row" style="margin-top:12px"><button type="button" class="main" id="hCurGo">Reprendre</button></div>`:'<p class="mute" style="margin:0">Aucune fiche en cours. Vos saisies sont gardées automatiquement sur cet appareil.</p>';
+  if($('hCurGo'))$('hCurGo').onclick=()=>{location.hash='fiche'};
+  const n=toSend().length;$('hDepCard').hidden=!n;
+  $('hDepBody').innerHTML=n?`<p style="margin:0 0 12px">${n} fiche${n>1?'s':''} pas encore déposée${n>1?'s':''} dans le dossier partagé.</p><button type="button" class="main" id="hDepGo">Déposer maintenant</button>`:'';
+  if($('hDepGo'))$('hDepGo').onclick=()=>deposer(toSend().map(x=>x.id));
+  const D=drGet();$('hDrCard').hidden=!D.length;$('hDrCount').textContent=D.length?D.length+' en attente':'';
+  $('hDrList').innerHTML=D.slice(0,5).map(x=>`<button type="button" class="hrow" data-did="${esc(x.did)}"><span><b>${esc(nomOf(x.d))}</b><span class="mute">${esc(siteLbl(x.d))} · ${esc(dFr(x.d.date))}</span></span><span class="go">Reprendre</span></button>`).join('')+(D.length>5?'<a href="#historique" class="mute">Voir tous les brouillons</a>':'');
+  $('hDrList').querySelectorAll('.hrow').forEach(b=>b.onclick=()=>{const x=drGet().find(y=>y.did===b.dataset.did);if(x)openFiche(x.d,x.editId,x.did)});
+  const R=allRows().filter(r=>!r._draft).slice(0,3);
+  $('hRecent').innerHTML=R.length?R.map(r=>`<button type="button" class="hrow" data-id="${esc(r.id)}"><span><b>${esc(nomOf(r))}</b><span class="mute">${esc(siteLbl(r))} · ${esc(dFr(r.date))} · ${fmt(r.minutes||0).replace(/ /g,'\u00a0')}${r.source==='local'&&!r.envoye?' · À déposer':''}</span></span><span class="go">Ouvrir</span></button>`).join('')+'<a href="#historique" class="mute" style="display:inline-block;margin-top:4px">Tout l\'historique</a>':'<p class="mute" style="margin:0">Aucune fiche pour l\'instant.</p>';
+  $('hRecent').querySelectorAll('.hrow').forEach(b=>b.onclick=()=>{const r=allRows().find(x=>x.id===b.dataset.id);if(r)openFiche(r,r.id)});
+  const tc=toSend().length;$('hCnt').textContent=tc;$('hCnt').hidden=!tc}
 function route(){const ok=curView();
+  if(ok==='fiche'&&curV&&curV!=='fiche')backTo=curV;
+  curV=ok;document.body.dataset.v=ok;
   K.forEach(k=>{$('v-'+k).hidden=k!==ok;const a=$('n-'+k);if(k===ok)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $('backBtn').hidden=ok==='accueil';$('brand').hidden=ok!=='accueil';
   closeDrawer();setTitle();scrollTo(0,0);
-  if(ok==='historique')renderList();if(ok==='heures')renderHeures()}
+  if(ok==='accueil')renderHome();if(ok==='historique')renderList();if(ok==='heures')renderHeures()}
 addEventListener('hashchange',route);
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{if(location.hash===a.getAttribute('href'))window.scrollTo({top:0,behavior:'smooth'})}));
 
 let draft=null;try{draft=JSON.parse(localStorage.getItem('csi-fiche-brouillon')||'null')}catch(e){}
 renderLists();editId=draft?.editId||null;curDid=draft?.curDid||null;writeForm(draft?.d||{});route();showOb();

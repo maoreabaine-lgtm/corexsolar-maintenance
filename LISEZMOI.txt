@@ -15,7 +15,7 @@ Contenu du dossier
    c. « Add file > Upload files » : déposer les 4 fichiers du dossier. Commit.
    d. Settings > Pages > Source : « Deploy from a branch », branche main, dossier / (root). Save.
    e. Après 1 à 2 minutes, l'adresse s'affiche : https://<compte>.github.io/corex-gmao/ (redirige vers corex-gmao.html)
-   Pour une mise à jour : redéposer corex-gmao.html et sw.js au même endroit (cache v5).
+   Pour une mise à jour : redéposer corex-gmao.html et sw.js au même endroit (cache v6).
    Remarque : un dépôt public est lisible par tous, mais il ne contient que l'outil vide.
    Les fiches, elles, restent sur les téléphones puis dans le dossier OneDrive.
 

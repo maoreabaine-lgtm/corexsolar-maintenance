@@ -15,7 +15,7 @@ Contenu du dossier
    c. « Add file > Upload files » : déposer les 4 fichiers du dossier. Commit.
    d. Settings > Pages > Source : « Deploy from a branch », branche main, dossier / (root). Save.
    e. Après 1 à 2 minutes, l'adresse s'affiche : https://<compte>.github.io/corex-gmao/ (redirige vers corex-gmao.html)
-   Pour une mise à jour : redéposer corex-gmao.html et sw.js au même endroit (cache v6).
+   Pour une mise à jour : redéposer corex-gmao.html et sw.js au même endroit (cache v9).
    Remarque : un dépôt public est lisible par tous, mais il ne contient que l'outil vide.
    Les fiches, elles, restent sur les téléphones puis dans le dossier OneDrive.
 
@@ -36,6 +36,11 @@ Contenu du dossier
      Ce nom est le seul nom de la fiche : titre du PDF et nom des fichiers déposés.
      Deux fiches ne peuvent pas porter le même nom sur un même téléphone.
    - Si l'heure de départ est avant l'heure d'arrivée, une alerte s'affiche et l'outil demande confirmation (intervention de nuit) avant d'enregistrer.
+   - Ordre de la fiche : intervenants, nom, date, site et type, description du problème, photos,
+     équipements, pointage (icône horloge à côté d'Arrivée et de Départ), conclusion.
+   - « + » en haut de l'écran : nouvelle fiche. Type de maintenance et conclusion se choisissent dans des listes.
+   - Touchez le titre d'une section ou d'un équipement pour la plier ou la déplier (mémorisé sur l'appareil).
+   - Une fiche sans durée peut être enregistrée, mais l'outil prévient avant.
    - Remplir la fiche, Enregistrer : la fiche est gardée sur le téléphone, puis l'Historique s'ouvre.
    - « Déposer » : l'outil crée le PDF et un fichier _donnees.txt (données),
      puis Partager > OneDrive > dossier « Fiches intervention ».

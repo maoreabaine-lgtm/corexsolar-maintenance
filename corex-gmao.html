@@ -62,6 +62,18 @@ section>.mute:first-child{margin:0 0 14px}
 .blk{margin-bottom:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden}
 .blk>h3{margin:0;padding:14px 16px 13px 18px;font:600 14px var(--sys);color:var(--navy);border-bottom:1px solid var(--line);position:relative;background:light-dark(#fbfcfd,#1a2029);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .blk>h3::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:0 3px 3px 0;background:var(--or)}
+.blk>h3{cursor:pointer;user-select:none;-webkit-user-select:none}
+.blk>h3:hover{background:light-dark(#f4f7fb,#1d2530)}
+.chev{flex:none;width:9px;height:9px;margin:0 4px 0 10px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:translateY(2px) rotate(-135deg);transition:transform .15s}
+.blk>h3 .hr{display:flex;align-items:baseline;gap:8px;margin-left:auto}
+.blk.collapsed>h3{border-bottom:0}
+.blk.collapsed>h3 .chev,.eq.collapsed .chev{transform:translateY(-2px) rotate(45deg)}
+.blk.collapsed>:not(h3){display:none!important}
+.eqh{cursor:pointer}.eqh .n{flex:1}.eqh .sum{color:var(--mute);font-weight:400;font-size:13px;margin-left:8px}
+.eq.collapsed>.cells{display:none}
+select.concl[data-v=ok]{border-color:var(--ok);box-shadow:inset 4px 0 0 var(--ok)}
+select.concl[data-v=diag]{border-color:var(--or);box-shadow:inset 4px 0 0 var(--or)}
+select.concl[data-v=autre]{border-color:var(--ko);box-shadow:inset 4px 0 0 var(--ko)}
 .blk>h3 small{font:400 13px var(--sys);color:var(--mute)}
 .cells{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 16px;padding:16px 18px 18px}
 .cells.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -75,6 +87,21 @@ input,select,textarea{font:400 16px var(--sys);color:var(--ink);background:var(-
 input:focus,select:focus,textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(246,147,33,.3)}
 input[aria-invalid=true]{border-color:var(--ko)}
 textarea{min-height:96px;resize:vertical;line-height:1.45}
+.tin{position:relative;display:block;width:100%}
+.tin input{padding-right:52px}
+.clk{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:40px;height:36px;min-height:0;padding:0;border:0;border-radius:8px;background:light-dark(#eef3f9,#1c2633);color:var(--navy)}
+.clk:hover{background:light-dark(#e1eaf4,#243245)}
+.clk svg{width:20px;height:20px}
+input[type=time]::-webkit-calendar-picker-indicator{display:none}
+.warnl{margin:0;padding:0 18px 14px;color:var(--warn);font-size:13.5px}
+/* Safari iOS : les champs date / heure / mois ignorent la largeur et débordent */
+input[type=date],input[type=time],input[type=month]{-webkit-appearance:none;appearance:none;display:block;width:100%;max-width:100%;min-width:0;height:44px;line-height:24px;text-align:left}
+input::-webkit-date-and-time-value{text-align:left;min-height:24px;margin:0}
+input::-webkit-datetime-edit{padding:0;max-width:100%}
+button,.btn,select{-webkit-appearance:none;appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236a6559' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 10l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;background-size:18px;padding-right:36px}
+.cells>label,.cell,.filters>label{min-width:0;max-width:100%;overflow:hidden}
+.cells>label:focus-within{overflow:visible}
 :focus-visible{outline:2px solid var(--or);outline-offset:2px}
 .dur{justify-content:center;padding:8px 14px;border-radius:8px;background:var(--soft);min-height:68px}
 .dur em{font-style:normal;font-size:12.5px;color:var(--ko)}
@@ -175,7 +202,7 @@ dialog::backdrop{background:rgba(10,20,35,.55)}
 .hrow span.mute{display:block}
 .hrow .go{flex:none;color:var(--navy);font:500 14px var(--sys)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-.tile .cnt{flex:none}
+.tile{position:relative}.tile .cnt{position:absolute;top:8px;right:8px;margin:0}
 .tile{display:flex;align-items:center;gap:12px;min-height:68px;padding:12px 14px;transition:transform .12s,box-shadow .12s;border:1px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--sh);color:var(--ink);text-decoration:none;font:500 15px var(--sys)}
 .tile:hover{background:var(--card);box-shadow:0 4px 14px rgba(16,24,40,.1);transform:translateY(-1px)}
 .tile svg{color:var(--navy);width:20px;height:20px;padding:8px;box-sizing:content-box;border-radius:10px;background:light-dark(#eef3f9,#1c2633)}
@@ -195,14 +222,16 @@ body.typing aside{display:none}
 @media(max-width:560px){.cells.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.cells.c3>.dur{grid-column:1/-1}}
 @media(max-width:860px){
   .grid{grid-template-columns:minmax(0,1fr)}
-  aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:15;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px max(3vw,14px) max(10px,env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:0;box-shadow:0 -2px 12px rgba(16,24,40,.08)}
+  aside{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:15;grid-template-columns:minmax(0,1fr);align-items:center;gap:10px;padding:10px max(3vw,14px) max(10px,env(safe-area-inset-bottom));border-width:1px 0 0;border-radius:0;box-shadow:0 -2px 12px rgba(16,24,40,.08)}
   aside button{padding:0 14px}
   .toast{bottom:calc(92px + env(safe-area-inset-bottom))}
   aside .hide-m{display:none}
-  #mDur{display:block!important;font:600 22px var(--sys)}
+  #mDur{display:none!important}
 }
 @media(max-width:380px){.cells{grid-template-columns:minmax(0,1fr)!important}.top h1{font-size:16px}.dur b{font-size:24px}#mDur{font-size:18px!important}aside button{font-size:14px;padding:0 10px}.trow{grid-template-columns:minmax(0,1fr) 92px 36px}.tiles{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tile{padding:10px 12px}}
 @media(max-width:600px){.top .wm{display:none}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px}.filters>label:last-child{grid-column:1/-1}.cells{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cells>.full{grid-column:1/-1}.trow{grid-template-columns:minmax(0,1fr) 104px 36px}}
+@media(max-height:460px) and (orientation:landscape){.top-in{height:48px}aside{padding-top:6px;padding-bottom:max(6px,env(safe-area-inset-bottom))}aside button{min-height:40px}main{padding-top:14px}#mDur{font-size:18px!important}}
+@media(orientation:landscape) and (max-width:932px){.top-in,main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}}
 @media(prefers-reduced-motion:reduce){.drawer,.scrim{transition:none}}
 </style>
 </head>
@@ -212,6 +241,7 @@ body.typing aside{display:none}
   <span class="brand" id="brand"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span></span>
   <h1 id="viewTitle">Accueil</h1>
   <span class="wm">C<b>O</b>REXSOLAR</span>
+  <button type="button" class="icon" id="addBtn" aria-label="Nouvelle fiche" title="Nouvelle fiche"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
   <button type="button" class="icon" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="drawer"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 <div class="scrim" id="scrim"></div>
@@ -259,23 +289,23 @@ body.typing aside{display:none}
   <section id="v-aide" class="help" hidden>
     <p class="mute" style="margin-top:0">Les réponses aux questions les plus courantes.</p>
     <details open><summary>Commencer une fiche</summary><div>
-      <p>Touchez « Nouvelle fiche » sur l'accueil ou dans le menu. Renseignez le nom, la date, le site et le type d'intervention.</p>
+      <p>Touchez « + » en haut de l'écran (ou « Nouvelle fiche » sur l'accueil et dans le menu). Touchez le titre d'une section ou d'un équipement pour la plier ou la déplier. L'ordre de la fiche : intervenants, nom, date, site et type, description du problème, photos, équipements, pointage, conclusion.</p>
       <p>Vos saisies sont enregistrées en continu sur l'appareil. Si vous quittez la page, vous retrouvez la fiche dans « Fiche en cours ».</p></div></details>
     <details><summary>Nom de la fiche</summary><div>
       <p>Le nom est proposé automatiquement (site et date). Vous pouvez le modifier librement.</p>
       <p>C'est le seul nom de la fiche : il sert de titre au PDF et de nom aux fichiers déposés. Deux fiches ne peuvent pas porter le même nom sur un même téléphone.</p></div></details>
     <details><summary>Horaires et temps sur site</summary><div>
-      <p>Saisissez l'heure d'arrivée et l'heure de départ : le temps sur site se calcule seul. Chaque intervenant reprend ce temps par défaut, modifiable ligne par ligne.</p>
-      <p>Si le départ est avant l'arrivée, une alerte s'affiche. À l'enregistrement, l'outil demande si l'intervention s'est faite de nuit, sur deux jours.</p></div></details>
+      <p>Touchez l'horloge à côté d'« Arrivée » puis de « Départ » pour choisir l'heure (l'heure actuelle est proposée). Le temps sur site se calcule seul. Chaque intervenant reprend ce temps par défaut, modifiable ligne par ligne.</p>
+      <p>Une fiche sans durée peut être enregistrée, mais l'outil prévient avant. Si le départ est avant l'arrivée, une alerte s'affiche. À l'enregistrement, l'outil demande si l'intervention s'est faite de nuit, sur deux jours.</p></div></details>
     <details><summary>Équipements et constats</summary><div>
       <p>Ajoutez un bloc par équipement : groupe, repère (par exemple OND 7 ou string 3.2), puis constat et travaux réalisés. Le bouton « Retirer » supprime un bloc.</p></div></details>
     <details><summary>Photos</summary><div>
       <p>Prenez ou ajoutez des photos. Elles sont réduites, gardées sur l'appareil et reprises dans le PDF. Elles ne sont envoyées sur aucun serveur.</p></div></details>
     <details><summary>Conclusion</summary><div>
-      <p>Trois choix : problème résolu, diagnostic à poursuivre, autre. Pour les deux derniers, précisez la suite à donner.</p></div></details>
+      <p>Dans la liste « Résultat de l'intervention », trois choix : problème résolu, diagnostic à poursuivre, autre. Pour les deux derniers, précisez la suite à donner.</p></div></details>
     <details><summary>Enregistrer, brouillons et fiche en cours</summary><div>
       <p>« Enregistrer » garde la fiche sur l'appareil et ouvre l'Historique.</p>
-      <p>Si vous touchez « Nouvelle fiche » alors qu'une fiche est en cours, vous pouvez la garder en brouillon ou l'abandonner. Les brouillons se retrouvent sur l'accueil et dans l'Historique.</p></div></details>
+      <p>Si vous touchez « + » alors qu'une fiche est en cours, vous pouvez la garder en brouillon ou l'abandonner. Les brouillons se retrouvent sur l'accueil et dans l'Historique.</p></div></details>
     <details><summary>Déposer dans le dossier partagé</summary><div>
       <p>« Déposer » prépare un PDF et un fichier de données (_donnees.txt). Sur téléphone, choisissez ensuite OneDrive puis le dossier « Fiches intervention ».</p>
       <p>Sur ordinateur, les fichiers sont téléchargés : déposez-les à la main dans le dossier partagé.</p>
@@ -289,28 +319,12 @@ body.typing aside{display:none}
       <p>Ouvrez l'adresse de l'outil dans Chrome (Android) ou Safari (iPhone), avec du réseau. Puis « Ajouter à l'écran d'accueil ». Ensuite l'outil s'ouvre depuis son icône, même sans réseau.</p></div></details>
     <details><summary>À savoir</summary><div>
       <p>Les fiches non déposées sont perdues si l'on vide les données du navigateur ou si l'on change de téléphone. Déposez-les régulièrement.</p>
-      <p class="mute ver">COREX GMAO · version 4</p></div></details>
+      <p class="mute ver">COREX GMAO · version 3</p></div></details>
   </section>
 
   <section id="v-fiche">
     <form id="f" class="grid" novalidate>
       <div>
-        <div class="blk"><h3>Intervention</h3>
-          <div class="cells c2">
-            <label class="full">Nom de la fiche<input id="nom" maxlength="80" autocomplete="off" placeholder="Ex. DJEMA 1 – 28-11-2026"><span class="hint">Ce nom sert de titre à la fiche et de nom aux fichiers déposés.</span></label>
-            <label>Date<input type="date" id="date"></label>
-            <label>Site<select id="site"></select></label>
-            <div class="cell full">Type<div class="seg" id="typeSeg"></div></div>
-          </div>
-        </div>
-        <div class="blk"><h3>Pointage</h3>
-          <div class="cells c3">
-            <label>Arrivée<input type="time" id="arr"></label>
-            <label>Départ<input type="time" id="dep"></label>
-            <div class="cell dur">Temps sur site<b id="duree">0 h 00</b></div>
-          </div>
-          <p class="err" id="durWarn" role="alert" hidden>Le départ est avant l'arrivée : vérifier les heures (intervention de nuit ?).</p>
-        </div>
         <div class="blk"><h3>Intervenants</h3>
           <div class="cells c1">
             <div class="cell full">Choisir dans l'équipe<div class="seg" id="interv"></div></div>
@@ -318,17 +332,39 @@ body.typing aside{display:none}
           </div>
           <div id="techs"></div>
         </div>
-        <div class="blk"><h3>Équipements concernés <small id="eqCount"></small></h3>
-          <div id="eqs"></div>
-          <div class="add"><button type="button" class="link" id="addEq">+ Ajouter un équipement</button></div>
+        <div class="blk"><h3>Intervention</h3>
+          <div class="cells c3">
+            <label class="full">Nom de la fiche<input id="nom" maxlength="80" autocomplete="off" placeholder="Ex. DJEMA 1 – 28-11-2026"><span class="hint">Ce nom sert de titre à la fiche et de nom aux fichiers déposés.</span></label>
+            <label>Date<input type="date" id="date"></label>
+            <label>Site<select id="site"></select></label>
+            <label>Type de maintenance<select id="type"></select></label>
+          </div>
+        </div>
+        <div class="blk"><h3>Description du problème</h3>
+          <div class="cells c1">
+            <label>Problème constaté ou motif de l'intervention<textarea id="desc" placeholder="Ex. onduleur 7 en défaut d'isolement, alarme remontée par la supervision"></textarea></label>
+          </div>
         </div>
         <div class="blk"><h3>Photos <small id="photoCount"></small></h3>
           <div class="add" id="photoRow"><label class="photo-in" id="photoBtn">Prendre ou ajouter une photo<input type="file" id="photo" accept="image/*" multiple hidden></label><span class="mute" id="photoMsg"></span></div>
           <div class="photos" id="photos"></div>
         </div>
+        <div class="blk"><h3>Équipements concernés <small id="eqCount"></small></h3>
+          <div id="eqs"></div>
+          <div class="add"><button type="button" class="link" id="addEq">+ Ajouter un équipement</button></div>
+        </div>
+        <div class="blk"><h3>Pointage</h3>
+          <div class="cells c3">
+            <label>Arrivée<span class="tin"><input type="time" id="arr"><button type="button" class="clk" data-t="arr" aria-label="Choisir l'heure d'arrivée"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button></span></label>
+            <label>Départ<span class="tin"><input type="time" id="dep"><button type="button" class="clk" data-t="dep" aria-label="Choisir l'heure de départ"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></button></span></label>
+            <div class="cell dur">Temps sur site<b id="duree">0 h 00</b></div>
+          </div>
+          <p class="warnl" id="durNone" hidden>Aucune durée renseignée : touchez l'horloge pour pointer l'arrivée et le départ.</p>
+          <p class="err" id="durWarn" role="alert" hidden>Le départ est avant l'arrivée : vérifier les heures (intervention de nuit ?).</p>
+        </div>
         <div class="blk"><h3>Conclusion</h3>
           <div class="cells c1">
-            <div class="cell full"><div class="seg concl" id="concl"></div></div>
+            <label class="full">Résultat de l'intervention<select id="concl" class="concl"></select></label>
             <label class="full" id="suiteBox" hidden><span id="suiteLbl">Suite à donner</span><input id="suite"></label>
           </div>
         </div>
@@ -337,7 +373,7 @@ body.typing aside{display:none}
         <span id="mDur" hidden></span>
         <button class="main" type="submit" id="save">Enregistrer</button>
         <button type="button" id="pdfCur" class="hide-m">PDF</button>
-        <button type="button" id="reset" class="ghost">Nouvelle fiche</button>
+        <button type="button" id="reset" hidden>Nouvelle fiche</button>
         <p class="mute hide-m">Les fiches sont gardées sur cet appareil, puis déposées dans le dossier partagé.</p>
       </aside>
     </form>
@@ -792,7 +828,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const DEF={sites:["DJEMA 1","DZOUMOGNE ; 1,82 MWc","RECTORAT ; 99,61 kWc","AUTRE"],intervenants:[],groupes:["Modules","Onduleur","Coffret DC","Coffret AC / TGBT","Câbles / connecteurs MC4","Parafoudre","Disjoncteur / différentiel","Supervision (passerelle, SIM)","Capteur","Structure / fixations","Batterie / BESS","Autre"]};
 const TYPES=['Correctif','Préventif','Amélioratif','Autre'];
-$('typeSeg').innerHTML=TYPES.map(t=>`<label><input type="radio" name="type" value="${t}">${t}</label>`).join('');
+$('type').innerHTML=TYPES.map(t=>`<option>${t}</option>`).join('');
 const CONCL=[["ok","Problème résolu"],["diag","Diagnostic à poursuivre"],["autre","Autre (préciser)"]];
 const OLD={"ko-mat":"Non résolu – manque de matériel","ko-cli":"Non résolu – client non disponible","ko-ana":"Non résolu – besoin d'analyse technique","ko-grave":"Non résolu – problème grave","ko-autre":"Non résolu – autre"};
 const cGroup=c=>c==='ok'?'ok':c==='diag'||c==='ko-ana'?'diag':c?'autre':'';
@@ -825,7 +861,7 @@ function renderLists(){
   $('lSites').value=lists.sites.join('\n');$('lInterv').value=lists.intervenants.join('\n');$('lGroupes').value=lists.groupes.join('\n');
   document.querySelectorAll('.eg').forEach(s=>fillSelect(s,lists.groupes));
 }
-$('concl').innerHTML=CONCL.map(([k,l])=>`<label><input type="radio" name="concl" value="${k}"><span>${l}</span></label>`).join('');
+$('concl').innerHTML='<option value="">Choisir…</option>'+CONCL.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
 
 const MAT=[["ras","Pas de remplacement"],["remplace","Remplacé"],["aremplacer","À remplacer"]];
 const eqName=e=>[e.groupe,e.repere].filter(Boolean).join(' – ')||'Équipement';
@@ -836,12 +872,13 @@ function eqOf(r){if(Array.isArray(r.equipements))return r.equipements;const o=[]
 function renumber(){const E=[...document.querySelectorAll('#eqs .eq')];E.forEach((d,i)=>{d.querySelector('.n').textContent='Équipement '+(i+1);d.querySelector('.x').hidden=E.length<2});$('eqCount').textContent=E.length>1?E.length+' équipements':''}
 function addEq(e={}){
   const div=document.createElement('div');div.className='eq';
-  div.innerHTML=`<div class="eqh"><span class="n"></span><button type="button" class="x" aria-label="Retirer cet équipement">Retirer</button></div>
+  div.innerHTML=`<div class="eqh" role="button" tabindex="0" aria-expanded="true"><span class="n"></span><span class="sum"></span><button type="button" class="x" aria-label="Retirer cet équipement">Retirer</button><span class="chev"></span></div>
   <div class="cells c2"><label>Groupe d'équipement<select class="eg"></select></label><label>Repère<input class="er" value="${esc(e.repere)}" placeholder="Ex. OND 7, string 3.2"></label>
   <label class="full">Constat et travaux réalisés<textarea class="ec" placeholder="Ce qui a été constaté, la cause, ce qui a été fait">${esc(e.constat)}</textarea></label></div>`;
   $('eqs').appendChild(div);
   fillSelect(div.querySelector('.eg'),lists.groupes,e.groupe||lists.groupes[0]);
-  div.querySelector('.x').onclick=()=>{div.remove();renumber();update()};
+  div.querySelector('.x').onclick=e=>{e.stopPropagation();div.remove();renumber();update()};
+  const eh=div.querySelector('.eqh'),tg=()=>{div.classList.toggle('collapsed');eh.setAttribute('aria-expanded',!div.classList.contains('collapsed'))};eh.onclick=e=>{if(!e.target.closest('.x'))tg()};eh.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===eh){e.preventDefault();tg()}};
   renumber();
 }
 $('addEq').onclick=()=>{addEq();update();const l=[...document.querySelectorAll('#eqs .eq')].pop();l.querySelector('.er').focus()};
@@ -915,12 +952,13 @@ const techTxt=r=>techOf(r).map(t=>t.nom+' ('+hFmt(hoursOf(t,r))+')').join(', ');
 function readForm(){
   const hv=curHours(),interv=techNames(),techniciens=interv.map(n=>({nom:n,heures:num(hv[n])}));
   const equipements=[...document.querySelectorAll('#eqs .eq')].map(d=>({groupe:d.querySelector('.eg').value,repere:d.querySelector('.er').value.trim(),constat:d.querySelector('.ec').value.trim()})).filter(e=>e.repere||e.constat);
-  const arr=$('arr').value,dep=$('dep').value,c=(document.querySelector('input[name=concl]:checked')||{}).value||'';
-  return {nom:$('nom').value.trim(),date:$('date').value,site:$('site').value,puissance:powOf($('site').value),type:(document.querySelector('input[name=type]:checked')||{}).value||'',arrivee:arr,depart:dep,minutes:minutes(arr,dep),intervenants:interv,techniciens,equipements,photos,conclusion:c,suite:c&&c!=='ok'?$('suite').value.trim():''};
+  const arr=$('arr').value,dep=$('dep').value,c=$('concl').value;
+  return {nom:$('nom').value.trim(),date:$('date').value,site:$('site').value,puissance:powOf($('site').value),type:$('type').value,arrivee:arr,depart:dep,minutes:minutes(arr,dep),intervenants:interv,techniciens,equipements,photos,conclusion:c,suite:c&&c!=='ok'?$('suite').value.trim():'',description:$('desc').value.trim()};
 }
 function writeForm(d){
+  $('desc').value=d.description||'';
   $('date').value=d.date||new Date().toISOString().slice(0,10);
-  fillSites($('site'),d.site||sName(lists.sites[0]));{const t=TYPES.includes(d.type)?d.type:'Correctif';document.querySelectorAll('input[name=type]').forEach(x=>x.checked=x.value===t)}
+  fillSites($('site'),d.site||sName(lists.sites[0]));{const t=TYPES.includes(d.type)?d.type:'Correctif';$('type').value=t}
   nameTouched=!!(d.nom&&String(d.nom).trim());$('nom').value=nameTouched?d.nom:autoName();
   $('arr').value=d.arrivee||'';$('dep').value=d.depart||'';
   const T=techOf(d),names=T.map(t=>t.nom),known=new Set(lists.intervenants);
@@ -929,14 +967,14 @@ function writeForm(d){
   const hv={};T.forEach(t=>{if(t.heures!=null)hv[t.nom]=String(t.heures).replace('.',',')});renderTechs(hv);
   $('eqs').innerHTML='';const E=eqOf(d);(E.length?E:[{}]).forEach(addEq);
   photos=(d.photos||[]).slice();drawPhotos();
-  document.querySelectorAll('input[name=concl]').forEach(r=>r.checked=r.value===d.conclusion);
+  $('concl').value=CONCL.some(k=>k[0]===d.conclusion)?d.conclusion:(cGroup(d.conclusion)||'');
   $('suite').value=d.suite||'';update();
 }
 const thumbs={};
 function drawPhotos(){$('photos').innerHTML=photos.map((p,i)=>`<figure><img data-k="${esc(p.local||'')}" alt=""><figcaption>Photo ${i+1}</figcaption></figure>`).join('');
   document.querySelectorAll('#photos img[data-k]').forEach(async im=>{const k=im.dataset.k;if(!thumbs[k]){const b=await idb.get(k).catch(()=>null);if(b)thumbs[k]=URL.createObjectURL(b)}if(thumbs[k])im.src=thumbs[k]});$('photoCount').textContent=photos.length?photos.length+' jointe'+(photos.length>1?'s':''):''}
 function update(){
-  const d=readForm();$('duree').textContent=fmt(d.minutes);$('durWarn').hidden=!(d.arrivee&&d.depart&&d.depart<d.arrivee);$('mDur').textContent=fmt(d.minutes);setTitle();
+  const d=readForm();$('duree').textContent=fmt(d.minutes);$('durWarn').hidden=!(d.arrivee&&d.depart&&d.depart<d.arrivee);$('mDur').textContent=fmt(d.minutes);setTitle();$('concl').dataset.v=d.conclusion||'';document.querySelectorAll('#eqs .eq').forEach(q=>{const g=q.querySelector('.eg').value,rp=q.querySelector('.er').value.trim();q.querySelector('.sum').textContent=[g,rp].filter(Boolean).join(' – ')});$('durNone').hidden=!!(d.minutes||(d.arrivee&&d.depart));
   $('suiteBox').hidden=!(d.conclusion&&d.conclusion!=='ok');$('suiteLbl').textContent=d.conclusion==='autre'?'Préciser':'Suite à donner';$('suite').placeholder=d.conclusion==='autre'?'Préciser la situation':'Analyse à mener, matériel à commander, retour prévu…';
   $('save').textContent=editId?'Enregistrer les modifications':'Enregistrer';
   try{localStorage.setItem('csi-fiche-brouillon',JSON.stringify({editId,curDid,d}))}catch(e){}
@@ -944,6 +982,9 @@ function update(){
 $('nom').addEventListener('input',()=>{nameTouched=true});
 $('nom').addEventListener('blur',()=>{if(!$('nom').value.trim()){nameTouched=false;syncName()}});
 $('site').addEventListener('change',syncName);$('date').addEventListener('change',syncName);
+document.querySelectorAll('.clk').forEach(b=>b.onclick=e=>{e.preventDefault();const i=$(b.dataset.t);
+  if(!i.value){const n=new Date();i.value=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))}
+  try{i.focus();if(i.showPicker)i.showPicker()}catch(err){i.focus()}});
 $('f').addEventListener('input',e=>{if(e.target.id==='arr'||e.target.id==='dep'){const p=String(Math.round(minutes($('arr').value,$('dep').value)/60*100)/100).replace('.',',');document.querySelectorAll('#techs input').forEach(i=>i.placeholder=p)}update()});$('f').addEventListener('change',update);
 
 $('photo').onchange=async e=>{
@@ -961,7 +1002,8 @@ $('f').onsubmit=async e=>{
   if(miss.length){say('Fiche incomplète.','err');return ask('À compléter : '+miss.join(', ')+'.',[['OK']])}
   if(fGet().some(x=>x.id!==editId&&nomOf(x).toLowerCase()===d.nom.toLowerCase())){say('Nom déjà utilisé.','err');return ask('Une autre fiche porte déjà ce nom. Modifiez-le pour la distinguer.',[['OK',()=>$('nom').focus()]])}
   if(d.arrivee&&d.depart&&d.depart<d.arrivee&&!window.__nuitOk){say('Heures à vérifier.','err');return ask(`Le départ (${d.depart}) est avant l'arrivée (${d.arrivee}) : cela fait ${fmt(d.minutes)} sur site. Intervention sur deux jours (de nuit) ?`,[['Corriger les heures',()=>{$('dep').focus()},'main'],['Oui, de nuit',()=>{window.__nuitOk=true;$('f').requestSubmit()}]])}
-  window.__nuitOk=false;
+  if(!d.minutes&&!window.__sansDureeOk){say('Durée non renseignée.','err');return ask("Aucune durée n'est renseignée : les heures d'arrivée et de départ sont vides. Enregistrer quand même ?",[['Enregistrer sans durée',()=>{window.__sansDureeOk=true;$('f').requestSubmit()}],['Renseigner les heures',()=>{$('arr').scrollIntoView({block:'center'});$('arr').closest('.blk').classList.remove('collapsed');setTimeout(()=>$('arr').focus(),250)},'main']])}
+  window.__nuitOk=false;window.__sansDureeOk=false;
   const now=new Date().toISOString(),cur=fGet(),old=editId?cur.find(x=>x.id===editId):null,id=old?old.id:numero(d.site);
   const rec={...d,id,creeLe:old?.creeLe||now,majLe:now,source:'local',envoye:false};
   if(!fSet(cur.filter(x=>x.id!==id).concat(rec)))return ask("Impossible d'enregistrer sur cet appareil (stockage plein ou indisponible).",[['OK']]);
@@ -970,7 +1012,7 @@ $('f').onsubmit=async e=>{
   showOb();say('Fiche enregistrée.','ok');
   ask('« '+rec.nom+' » est enregistrée sur cet appareil. La déposer maintenant dans le dossier partagé ?',[['Plus tard'],['Déposer',()=>deposer([id]),'main']]);
 };
-function hasContent(){const d=readForm();return !!(d.arrivee||d.depart||d.techniciens.length||d.photos.length||d.conclusion||d.equipements.length)}
+function hasContent(){const d=readForm();return !!(d.description||d.arrivee||d.depart||d.techniciens.length||d.photos.length||d.conclusion||d.equipements.length)}
 function park(){const d=readForm(),did=curDid||newId();drSet(drGet().filter(x=>x.did!==did).concat({did,editId,d,at:new Date().toISOString()}))}
 function openFiche(r,eid,did){const load=()=>{if(did)drSet(drGet().filter(x=>x.did!==did));editId=eid||null;curDid=did||null;writeForm(r||{});location.hash='fiche';say(did?'Brouillon repris.':'')};
   if(!hasContent())return load();
@@ -986,12 +1028,12 @@ $('toast').onclick=()=>{$('toast').hidden=true};
 function ask(text,btns){$('dlgBody').textContent=text;$('dlgBtns').innerHTML='';btns.forEach(([l,fn,cls])=>{const b=document.createElement('button');b.type='button';b.textContent=l;if(cls)b.className=cls;b.onclick=()=>{$('dlg').close();fn&&fn()};$('dlgBtns').appendChild(b)});$('dlg').showModal()}
 
 function filtered(){const s=$('fSite').value,m=$('fMois').value,st=$('fStat').value,t=$('fTxt').value.toLowerCase();
-  return allRows().filter(r=>(!s||r.site===s)&&(!m||String(r.date).startsWith(m))&&(!st||cGroup(r.conclusion)===st)&&(!t||JSON.stringify([r.nom,eqOf(r),r.suite,r.intervenants,r.site]).toLowerCase().includes(t)))}
+  return allRows().filter(r=>(!s||r.site===s)&&(!m||String(r.date).startsWith(m))&&(!st||cGroup(r.conclusion)===st)&&(!t||JSON.stringify([r.nom,r.description,eqOf(r),r.suite,r.intervenants,r.site]).toLowerCase().includes(t)))}
 function renderList(){
   const f=filtered();$('count').textContent=f.length+' fiche'+(f.length>1?'s':'')+(allRows().length!==f.length?' sur '+allRows().length:'');
   $('list').innerHTML=f.length?f.map(r=>{const g=cGroup(r.conclusion),c=g==='ok'?'okk':g==='diag'?'dgk':g?'nok':'';
-    const tags=(r.source==='local'&&!r.envoye?' <span class="pend">· À déposer</span>':'')+(r.source==='import'?' · Importée':'')+(r._draft?' <span class="pend">· Brouillon</span>':'');
-    return `<div class="irow"><button type="button" class="item ${c}" data-id="${esc(r.id)}"><i></i><div class="h">${fmt(r.minutes||0)}</div><div class="nm">${esc(nomOf(r))}</div><div class="mute">${esc(siteLbl(r))} · ${esc(r.type)} · ${esc(dFr(r.date))}${tags}</div><div class="mute">${esc(eqOf(r).map(eqName).join(', '))}${techOf(r).length?' · '+esc(techOf(r).map(t=>t.nom).join(', ')):''}</div><div class="st ${c}">${esc(conclLabel(r.conclusion))}</div></button><button type="button" class="pdfb" data-id="${esc(r.id)}" aria-label="Exporter en PDF">PDF</button></div>`}).join(''):`<div class="empty">${allRows().length?'Aucune fiche ne correspond aux filtres.':'Aucune fiche pour l\'instant.'}</div>`;
+    const tags=(!r.minutes&&!r._draft?' <span class="pend">· Sans durée</span>':'')+(r.source==='local'&&!r.envoye?' <span class="pend">· À déposer</span>':'')+(r.source==='import'?' · Importée':'')+(r._draft?' <span class="pend">· Brouillon</span>':'');
+    return `<div class="irow"><button type="button" class="item ${c}" data-id="${esc(r.id)}"><i></i><div class="h">${fmt(r.minutes||0)}</div><div class="nm">${esc(nomOf(r))}</div><div class="mute">${esc(siteLbl(r))} · ${esc(r.type)} · ${esc(dFr(r.date))}${tags}</div><div class="mute">${esc([eqOf(r).map(eqName).join(', '),techOf(r).map(t=>t.nom).join(', ')].filter(Boolean).join(' · '))}</div><div class="st ${c}">${esc(conclLabel(r.conclusion))}</div></button><button type="button" class="pdfb" data-id="${esc(r.id)}" aria-label="Exporter en PDF">PDF</button></div>`}).join(''):`<div class="empty">${allRows().length?'Aucune fiche ne correspond aux filtres.':'Aucune fiche pour l\'instant.'}</div>`;
 }
 $('list').onclick=e=>{const pb=e.target.closest('.pdfb');if(pb){const r=allRows().find(x=>x.id===pb.dataset.id);if(r)pdfFiche(r);return}
   const b=e.target.closest('.item');if(!b)return;const r=allRows().find(x=>x.id===b.dataset.id);if(!r)return;
@@ -1003,8 +1045,8 @@ $('list').onclick=e=>{const pb=e.target.closest('.pdfb');if(pb){const r=allRows(
 const csvCell=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
 const dec=x=>String(x).replace('.',',');
 $('csv').onclick=async()=>{
-  const head=['Nom de la fiche','Date','Site','Puissance','Type','Arrivée','Départ','Temps sur site (h)','Intervenants (heures)','Équipements','Constat et travaux','Conclusion','Suite à donner','Photos'];
-  const lines=[head.map(csvCell).join(';')].concat(filtered().map(r=>[nomOf(r),r.date,r.site,r.puissance||powOf(r.site),r.type,r.arrivee,r.depart,dec(hrs(r.minutes||0)),techTxt(r),eqOf(r).map(eqName).join(' | '),eqOf(r).map(e=>eqName(e)+' : '+(e.constat||'—')).join(' | '),conclLabel(r.conclusion),r.suite,(r.photos||[]).length].map(csvCell).join(';')));
+  const head=['Nom de la fiche','Description du problème','Date','Site','Puissance','Type','Arrivée','Départ','Temps sur site (h)','Intervenants (heures)','Équipements','Constat et travaux','Conclusion','Suite à donner','Photos'];
+  const lines=[head.map(csvCell).join(';')].concat(filtered().map(r=>[nomOf(r),r.description||'',r.date,r.site,r.puissance||powOf(r.site),r.type,r.arrivee,r.depart,dec(hrs(r.minutes||0)),techTxt(r),eqOf(r).map(eqName).join(' | '),eqOf(r).map(e=>eqName(e)+' : '+(e.constat||'—')).join(' | '),conclLabel(r.conclusion),r.suite,(r.photos||[]).length].map(csvCell).join(';')));
   await saveFile('fiches_intervention.csv','﻿'+lines.join('\r\n'));
 };
 
@@ -1049,7 +1091,8 @@ async function buildPdf(r){
   const doc=newDoc();if(!doc)return null;
   let y=headPdf(doc,nomOf(r),`Fiche d'intervention · ${r.site||''} · ${dFr(r.date)}`);
   const n=Math.max((r.intervenants||[]).length,1),L={fontStyle:'bold',fillColor:[247,248,249],cellWidth:34};
-  y=tbl(doc,y,null,[["Date",dFr(r.date),"Site",siteLbl(r)],["Arrivée",r.arrivee||'',"Départ",r.depart||''],["Type",r.type||'',"Temps sur site",fmt(r.minutes||0)],["Intervenants",{content:techTxt(r)||'—',colSpan:3}]],{columnStyles:{0:L,2:L}});
+  y=tbl(doc,y,null,[["Date",dFr(r.date),"Site",siteLbl(r)],["Arrivée",r.arrivee||'Non renseignée',"Départ",r.depart||'Non renseigné'],["Type",r.type||'',"Temps sur site",fmt(r.minutes||0)],["Intervenants",{content:techTxt(r)||'—',colSpan:3}]],{columnStyles:{0:L,2:L}});
+  if(r.description){y=sect(doc,y,'Description du problème');y=para(doc,y,r.description)}
   const E=eqOf(r);y=sect(doc,y,'Équipements concernés');
   y=tbl(doc,y,['N°','Équipement','Constat et travaux réalisés'],E.length?E.map((e,i)=>[i+1,eqName(e),e.constat||'—']):[[{content:'Aucun équipement renseigné',colSpan:3}]],{columnStyles:{0:{cellWidth:9},1:{cellWidth:48},2:{cellWidth:'auto'}}});
   y=sect(doc,y,'Conclusion');
@@ -1093,6 +1136,14 @@ $('menuBtn').onclick=openDrawer;$('menuClose').onclick=()=>closeDrawer(true);$('
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('on'))closeDrawer(true)});
 document.querySelectorAll('#drawer a').forEach(a=>a.addEventListener('click',()=>closeDrawer()));
 $('navNew').onclick=()=>{closeDrawer();openFiche({},null,null)};
+$('addBtn').onclick=()=>openFiche({},null,null);
+{const PK='csi-plis';let pl={};try{pl=JSON.parse(localStorage.getItem(PK)||'{}')}catch(e){}
+  document.querySelectorAll('#v-fiche .blk>h3').forEach(h=>{const key=h.firstChild.textContent.trim(),blk=h.parentElement;
+    let right=h.querySelector('small');const wrap=document.createElement('span');wrap.className='hr';if(right)wrap.appendChild(right);const ch=document.createElement('span');ch.className='chev';wrap.appendChild(ch);h.appendChild(wrap);
+    h.setAttribute('role','button');h.tabIndex=0;
+    const set=c=>{blk.classList.toggle('collapsed',c);h.setAttribute('aria-expanded',!c)};set(!!pl[key]);
+    const tg=()=>{const c=!blk.classList.contains('collapsed');set(c);pl[key]=c;try{localStorage.setItem(PK,JSON.stringify(pl))}catch(e){}};
+    h.onclick=tg;h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tg()}}})}
 $('hNew').onclick=()=>openFiche({},null,null);
 $('newFromList').onclick=()=>openFiche({},null,null);
 {const TXT='textarea,input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=submit])';
